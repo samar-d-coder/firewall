@@ -1,0 +1,2 @@
+psutil==5.9.5
+python-prctl==1.8.1 
