@@ -1,4 +1,4 @@
-/* Landing — Smash Karts menu home: particle title intro, dust, parallax, PLAY kart launch. */
+/* Landing — Smash Karts menu home: logo intro, dust, parallax, PLAY zoom into the Earth smash. */
 (function () {
   "use strict";
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -9,8 +9,18 @@
   var enterBtn = document.getElementById("enterBtn");
   var entering = false;
 
-  /* the big title is the particle canvas (js/particle-title.js);
-     the h1 stays in the DOM, visually hidden, for screen readers */
+  /* split title into chars for stagger / distortion */
+  landing.querySelectorAll(".title-line").forEach(function (line) {
+    var text = line.textContent;
+    line.textContent = "";
+    line.setAttribute("aria-hidden", "true");
+    text.split("").forEach(function (ch) {
+      var s = document.createElement("span");
+      s.className = "ch";
+      s.textContent = ch;
+      line.appendChild(s);
+    });
+  });
 
   /* ticker: every identity on record */
   var tickerItems = window.MH_MEMBERS.map(function (m) {
@@ -22,13 +32,25 @@
   var dustFx = window.MHParticles.dust(document.getElementById("landingCanvas"));
   dustFx.start();
 
+  /* reduced motion: freeze the GIF on its impact poster frame */
+  var landingImg = landing.querySelector(".landing-img");
+  if (reduced && landingImg) landingImg.src = "/assets/backgrounds/earth-smash-poster.jpg";
+
+  /* optional video takeover — plays only if incursion-bg.mp4 has been dropped in */
+  var video = document.getElementById("landingVideo");
+  if (video) {
+    video.addEventListener("playing", function () { video.classList.add("playing"); });
+    var p = video.play && video.play();
+    if (p && p.catch) p.catch(function () { /* no mp4 yet — poster/image remains */ });
+  }
+
   function intro() {
     if (!hasGsap || reduced) return;
     var tl = gsap.timeline({ defaults: { ease: "power3.out" } });
     tl.fromTo(media, { scale: 1.14 }, { scale: 1, duration: 2.4, ease: "power2.out" }, 0)
-      .fromTo("#particleTitle",
-        { opacity: 0 },
-        { opacity: 1, duration: 0.8, ease: "power2.out", clearProps: "opacity" }, 0.35)
+      .fromTo(".title-line .ch",
+        { opacity: 0, y: 90, rotateX: -70 },
+        { opacity: 1, y: 0, rotateX: 0, duration: 0.9, stagger: 0.045, ease: "back.out(1.5)", clearProps: "transform" }, 0.35)
       .fromTo(".enter-btn", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.6, clearProps: "transform,opacity" }, 1.05)
       .fromTo(".landing-coords, .landing-ticker",
         { opacity: 0 }, { opacity: 1, duration: 0.8, stagger: 0.08 }, 0.7);
@@ -62,38 +84,39 @@
     if (!hasGsap || reduced) { finishEnter(); return; }
 
     var tl = gsap.timeline({ onComplete: finishEnter, defaults: { ease: "power3.in" } });
-    /* 1 — chrome drains, the home karts smash, the particle title bursts over the screen */
+    /* 1 — chrome drains away, the logo pops */
     tl.to(".landing-coords, .landing-ticker",
         { opacity: 0, duration: 0.35, ease: "power2.out" }, 0)
       .to(".enter-btn", { opacity: 0, y: 16, duration: 0.25 }, 0)
-      .call(function () { if (window.MHHomeKarts) window.MHHomeKarts.smashNow(); }, null, 0.05)
-      .call(function () { if (window.MHParticleTitle) window.MHParticleTitle.burst(); }, null, 0.85)
-      .to("#particleTitle", { duration: 0.35, ease: "power1.in", opacity: 0 }, 1.62)
+      .to(".title-line .ch", {
+        duration: 0.55, stagger: 0.03, ease: "back.in(1.3)",
+        y: -34, scale: 0.55, opacity: 0
+      }, 0.1)
       /* 2 — the kart launches clean across the screen */
       .fromTo(playKart, { opacity: 0, x: "-62vw" },
         { opacity: 1, x: "118vw", duration: 0.95, ease: "power2.in" }, 0.3)
       .to(playKart, { y: -12, duration: 0.08, ease: "sine.inOut", repeat: 9, yoyo: true }, 0.3)
       /* 3 — it smashes through centre frame: starburst + screen shake */
       .fromTo(playBurst, { opacity: 0, scale: 0.4, rotate: -10 },
-        { opacity: 1, scale: 1.15, rotate: 8, duration: 0.18, ease: "back.out(2)" }, 0.95)
-      .to(playBurst, { opacity: 0, scale: 1.55, duration: 0.3, ease: "power1.out" }, 1.2)
-      .to(landing, { x: 6, duration: 0.05, repeat: 5, yoyo: true, ease: "power1.inOut" }, 0.95)
-      .set(landing, { x: 0 }, 1.3)
+        { opacity: 1, scale: 1.15, rotate: 8, duration: 0.18, ease: "back.out(2)" }, 0.78)
+      .to(playBurst, { opacity: 0, scale: 1.55, duration: 0.3, ease: "power1.out" }, 1.0)
+      .to(landing, { x: 6, duration: 0.05, repeat: 5, yoyo: true, ease: "power1.inOut" }, 0.78)
+      .set(landing, { x: 0 }, 1.12)
       /* 4 — chequered-flag wipe covers, swaps the page, peels away */
       .fromTo(checkerWipe, { scaleY: 0, transformOrigin: "bottom" },
-        { scaleY: 1, duration: 0.45, ease: "power3.inOut" }, 1.62)
-      .add(finishEnter, 2.1)
-      .set(checkerWipe, { transformOrigin: "top" }, 2.16)
-      .to(checkerWipe, { scaleY: 0, duration: 0.5, ease: "power3.inOut" }, 2.2)
-      .set([playKart, playBurst], { opacity: 0 }, 2.2);
+        { scaleY: 1, duration: 0.45, ease: "power3.inOut" }, 1.05)
+      .add(finishEnter, 1.52)
+      .set(checkerWipe, { transformOrigin: "top" }, 1.58)
+      .to(checkerWipe, { scaleY: 0, duration: 0.5, ease: "power3.inOut" }, 1.62)
+      .set([playKart, playBurst], { opacity: 0 }, 1.62);
   });
 
   function reset() {
     entering = false;
     if (hasGsap) {
       gsap.set(media, { clearProps: "transform,filter" });
-      gsap.set("#particleTitle", { clearProps: "all" });
-      if (window.MHParticleTitle) window.MHParticleTitle.restart();
+      gsap.set(".landing-shade", { clearProps: "opacity" });
+      gsap.set(".title-line .ch", { clearProps: "all" });
       gsap.set(".landing-coords, .landing-ticker, .enter-btn", { clearProps: "all" });
       gsap.set([playKart, playBurst], { clearProps: "all" });
       gsap.set(landing, { clearProps: "transform" });

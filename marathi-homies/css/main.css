@@ -1038,9 +1038,10 @@ body:has(#viewArchive:not([hidden])) .grain { opacity: .045; }
 
 /* ============================================================
    HOME — Smash Karts menu screen (the landing, rethemed).
-   MARATHI HOMIES name as drifting canvas particles over the blue
-   checker menu (see particle-title.js), giant yellow PLAY button.
-   Reduced motion holds the particles still, drawn once.
+   Cartoon two-Earths-smashing GIF background, blue checker menu
+   chrome, skewed Smash-Karts-style MARATHI HOMIES logo, giant
+   yellow PLAY button. The GIF loops forever; a static poster
+   swaps in under prefers-reduced-motion (see landing.js).
    ============================================================ */
 body:has(#viewHome:not([hidden])) .grain { opacity: .03; }
 .landing { background: var(--sk-blue); }
@@ -1063,7 +1064,7 @@ body:has(#viewHome:not([hidden])) .grain { opacity: .03; }
 .blink-dot { background: #ffd23e; box-shadow: 0 0 0 2px rgba(255,255,255,.35); }
 .landing-coords { display: none; }
 
-.landing-center { justify-content: flex-end; padding: 76px 20px 15vh; }
+.landing-center { justify-content: flex-end; padding: 76px 20px 62px; }
 .landing-kicker {
   font-family: var(--baloo); font-weight: 800; font-size: clamp(11px, 1.5vw, 14px); letter-spacing: .14em;
   color: #6e3c00; background: linear-gradient(180deg, #ffd94d, #ffa200);
@@ -1073,17 +1074,18 @@ body:has(#viewHome:not([hidden])) .grain { opacity: .03; }
 }
 .landing-title {
   font-family: var(--baloo); font-weight: 800;
-  font-size: clamp(44px, min(12vw, 16.5vh), 150px); line-height: .94; letter-spacing: .01em;
-  color: #fff; transform: skewX(-4deg);
-  text-shadow: 3px 0 0 #0d56ad, -3px 0 0 #0d56ad, 0 3px 0 #0d56ad, 0 -3px 0 #0d56ad,
-               3px 3px 0 #0d56ad, -3px -3px 0 #0d56ad, 3px -3px 0 #0d56ad, -3px 3px 0 #0d56ad,
-               0 9px 0 #0a4a96;
+  font-size: clamp(54px, min(13vw, 17.5vh), 172px); line-height: .92; letter-spacing: .01em;
+  color: #fff; transform: skewX(-6deg) rotate(-1.2deg);
+  -webkit-text-stroke: 3px #0a4a96; paint-order: stroke fill;
+  text-shadow: 0 7px 0 #0a4a96, 0 16px 28px rgba(3, 25, 60, .45);
 }
 .title-line--offset {
-  margin-left: .14em; color: #ff9d00; -webkit-text-stroke: 0;
-  text-shadow: 3px 0 0 #17181a, -3px 0 0 #17181a, 0 3px 0 #17181a, 0 -3px 0 #17181a,
-               3px 3px 0 #17181a, -3px -3px 0 #17181a, 3px -3px 0 #17181a, -3px 3px 0 #17181a,
-               0 9px 0 rgba(0,0,0,.45);
+  margin-left: .3em;
+  background: linear-gradient(180deg, #ffe259 0%, #ffa200 52%, #ff7a00 100%);
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 3px #ffffff; paint-order: stroke fill;
+  filter: drop-shadow(0 7px 0 #0a4a96) drop-shadow(0 16px 24px rgba(3, 25, 60, .4));
 }
 .landing-sub {
   font-family: var(--baloo); font-weight: 600;
