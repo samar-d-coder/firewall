@@ -62,31 +62,30 @@
     if (!hasGsap || reduced) { finishEnter(); return; }
 
     var tl = gsap.timeline({ onComplete: finishEnter, defaults: { ease: "power3.in" } });
-    /* 1 — chrome drains away, the logo pops */
+    /* 1 — chrome drains, the home karts smash, the particle title bursts over the screen */
     tl.to(".landing-coords, .landing-ticker",
         { opacity: 0, duration: 0.35, ease: "power2.out" }, 0)
       .to(".enter-btn", { opacity: 0, y: 16, duration: 0.25 }, 0)
-      .to("#particleTitle", {
-        duration: 0.5, ease: "power2.in",
-        y: -26, scale: 0.94, opacity: 0
-      }, 0.1)
+      .call(function () { if (window.MHHomeKarts) window.MHHomeKarts.smashNow(); }, null, 0.05)
+      .call(function () { if (window.MHParticleTitle) window.MHParticleTitle.burst(); }, null, 0.85)
+      .to("#particleTitle", { duration: 0.35, ease: "power1.in", opacity: 0 }, 1.62)
       /* 2 — the kart launches clean across the screen */
       .fromTo(playKart, { opacity: 0, x: "-62vw" },
         { opacity: 1, x: "118vw", duration: 0.95, ease: "power2.in" }, 0.3)
       .to(playKart, { y: -12, duration: 0.08, ease: "sine.inOut", repeat: 9, yoyo: true }, 0.3)
       /* 3 — it smashes through centre frame: starburst + screen shake */
       .fromTo(playBurst, { opacity: 0, scale: 0.4, rotate: -10 },
-        { opacity: 1, scale: 1.15, rotate: 8, duration: 0.18, ease: "back.out(2)" }, 0.78)
-      .to(playBurst, { opacity: 0, scale: 1.55, duration: 0.3, ease: "power1.out" }, 1.0)
-      .to(landing, { x: 6, duration: 0.05, repeat: 5, yoyo: true, ease: "power1.inOut" }, 0.78)
-      .set(landing, { x: 0 }, 1.12)
+        { opacity: 1, scale: 1.15, rotate: 8, duration: 0.18, ease: "back.out(2)" }, 0.95)
+      .to(playBurst, { opacity: 0, scale: 1.55, duration: 0.3, ease: "power1.out" }, 1.2)
+      .to(landing, { x: 6, duration: 0.05, repeat: 5, yoyo: true, ease: "power1.inOut" }, 0.95)
+      .set(landing, { x: 0 }, 1.3)
       /* 4 — chequered-flag wipe covers, swaps the page, peels away */
       .fromTo(checkerWipe, { scaleY: 0, transformOrigin: "bottom" },
-        { scaleY: 1, duration: 0.45, ease: "power3.inOut" }, 1.05)
-      .add(finishEnter, 1.52)
-      .set(checkerWipe, { transformOrigin: "top" }, 1.58)
-      .to(checkerWipe, { scaleY: 0, duration: 0.5, ease: "power3.inOut" }, 1.62)
-      .set([playKart, playBurst], { opacity: 0 }, 1.62);
+        { scaleY: 1, duration: 0.45, ease: "power3.inOut" }, 1.62)
+      .add(finishEnter, 2.1)
+      .set(checkerWipe, { transformOrigin: "top" }, 2.16)
+      .to(checkerWipe, { scaleY: 0, duration: 0.5, ease: "power3.inOut" }, 2.2)
+      .set([playKart, playBurst], { opacity: 0 }, 2.2);
   });
 
   function reset() {

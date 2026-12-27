@@ -64,6 +64,8 @@
   <div class="archive-hero">
     <img src="/assets/backgrounds/stadium-hero.jpg" alt="" loading="lazy">
     <div class="archive-hero-shade"></div>
+    <canvas class="hero-snow" id="heroSnow" aria-hidden="true"></canvas>
+    <div class="lightning-strip" aria-hidden="true"><svg viewBox="0 0 1200 44" preserveAspectRatio="none" focusable="false"><polyline points="0,30 55,16 105,32 160,12 215,28 270,18 325,34 380,14 435,28 490,10 545,26 600,16 655,32 710,12 765,28 820,18 875,34 930,14 985,28 1040,16 1095,30 1150,18 1200,28" fill="none" stroke="#CFF1FF" stroke-width="3" stroke-linejoin="round"/><polyline points="160,12 186,26 208,24" fill="none" stroke="#CFF1FF" stroke-width="1.6" opacity=".75"/><polyline points="710,12 736,26 760,24" fill="none" stroke="#CFF1FF" stroke-width="1.6" opacity=".75"/><polyline points="490,10 504,2" fill="none" stroke="#CFF1FF" stroke-width="1.6" opacity=".75"/></svg></div>
     <div class="wrap archive-hero-inner" data-pop>
       <div class="hero-corner">
       <h2 class="archive-title"><span class="hero-we">WE</span>
@@ -84,6 +86,7 @@
   </div>
 
   <section class="lanyard-section" id="lanyardSection">
+    <div class="lightning-strip-v" aria-hidden="true"><svg viewBox="0 0 30 600" preserveAspectRatio="none" focusable="false"><polyline points="15,0 8,45 20,90 10,140 22,190 9,240 20,295 10,345 21,400 9,450 19,505 10,555 16,600" fill="none" stroke="#CFF1FF" stroke-width="2.5" stroke-linejoin="round"/><polyline points="20,90 27,112" fill="none" stroke="#CFF1FF" stroke-width="1.4" opacity=".7"/><polyline points="10,345 3,368" fill="none" stroke="#CFF1FF" stroke-width="1.4" opacity=".7"/></svg></div>
     <div class="wrap">
       <div class="lanyard-head" data-pop>
         <h3 class="lanyard-heading">SK ACADEMY<br>
@@ -91,7 +94,7 @@
         <p class="lanyard-lede">Drag sideways to travel the rail, pull a badge down to feel the reel, click to flip it over. Everyone's birthday is printed on the front — the back is waiting for stories.</p>
       </div>
 
-      <div class="lanyard-stage" id="lanyardStage" data-pop role="group" aria-roledescription="lanyard rail" aria-label="Marathi Homies badge rail">
+      <div class="lanyard-stage gift-box" id="lanyardStage" data-pop role="group" aria-roledescription="lanyard rail" aria-label="Marathi Homies badge rail">
         <div class="lb-rail" id="lbRail" aria-hidden="true">
           <div class="lb-rail-bar"></div>
           <div class="lb-rail-cap lb-cap-l"></div>
@@ -118,7 +121,8 @@
       <p class="calendar-lede">No boring 365-day grid. Only the dates that matter — each month drawn in its own weather, its own light. Pick a month, tap a date, open their file.</p>
       <div class="month-tabs" id="monthTabs" role="tablist" aria-label="Birthday months"></div>
 
-      <div class="season-panel" id="seasonPanel" data-pop>
+      <div class="season-panel gift-box gift-ribbon" id="seasonPanel" data-pop>
+        <span class="gift-bow" aria-hidden="true"><i></i></span>
         <canvas class="season-canvas" id="seasonCanvas" aria-hidden="true"></canvas>
         <div class="season-ghost" id="seasonGhost" aria-hidden="true">02</div>
         <div class="season-head">
@@ -193,6 +197,7 @@
 <script src="/js/ScrollTrigger.min.js"></script>
 <script src="/js/members-data.js"></script>
 <script src="/js/particles.js"></script>
+<script src="/js/hero-snow.js"></script>
 <script src="/js/home-karts.js"></script>
 <script src="/js/particle-title.js"></script>
 <script src="/js/landing.js"></script>
