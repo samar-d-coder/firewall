@@ -19,7 +19,7 @@ e.g. `/assets/...`, `/js/...`), so serve from inside this folder.
 | View | Hash | What |
 | --- | --- | --- |
 | Home — Earth Smash | `/` | Smash Karts menu screen: animated GIF of two cartoon Earths smashing into each other over the blue checker-tile sky, logo-style title and a giant yellow **PLAY** button — pressing it launches a kart across the screen into a starburst and a chequered-flag wipe into the archive. |
-| Birthday Archive | `/#archive` | “WE / THE HOMIES” framed gang photo fitted to the screen uncropped (WE title tucked in the corner), a scroll-progress kart racing along the bottom road as you scroll, the lanyard rail (all 24 members as flipping ID badges), then the Seasonal Birthday Calendar — each month now backed by its own seasonal kart-track artwork plus per-season particles. |
+| Birthday Archive | `/#archive` | “WE / THE HOMIES” gang photo presented as the big screen of a racing stadium (stadium panorama backdrop, title tucked in the corner clear of faces; phones get the portrait version at exact 3:4 so no face crops), a scroll-progress kart racing along the bottom road as you scroll, the lanyard rail (all 24 members as flipping ID badges), then the Seasonal Birthday Calendar — each month now backed by its own seasonal kart-track artwork plus per-season particles. The background song (`assets/audio/song.mp3`) loops site-wide: it starts as soon as the site opens where the browser allows autoplay, otherwise on your first tap/click/keypress (`js/song.js`). |
 
 Navigation is the blue top bar (HOME / BIRTHDAY ARCHIVE) with smooth scrolling between chapters (rail → calendar), a scroll progress bar, and cards that pop in as you scroll (ScrollTrigger). The whole site (home included) is themed on smashkarts.io's own menu UI: Baloo 2 type, the bright-blue checker-tile background (#1b70f0), light-blue bordered panels, glossy yellow PLAY buttons and blue pill buttons, white outlined headings. All art is original placeholder art generated for this project (no game assets/logos); regenerate the home GIF with `python3 tools/make_earth_gif.py` (needs Pillow) or drop in your own `earth-smash.gif`.
 
@@ -33,6 +33,10 @@ No component hardcodes a name, date, photo or description.
 - Default calendar month = the month of the next upcoming birthday.
 
 ## Replacing photos — no code edits
+
+Real photos are now placed for 16 members (plus Rick's gallery photo). Two uploads
+(`paras.png`, `sai.png` on `main`) matched no member and are held back unplaced —
+say who they are and they'll drop straight into their slots.
 
 Overwrite the file, same name, done:
 
@@ -73,8 +77,10 @@ marathi-homies/
     archive.js          · seasonal calendar, member modal
     lanyard.js          · badge rail (spring physics, swipe/pull/flip, dots, autoplay)
     router.js           · landing ↔ scroll-page switching, chapter nav, scroll pops/parallax, hash routing
+    song.js             · background song autoplay attempt + first-interaction kick (loops)
   assets/
-    backgrounds/        · incursion / archive / kart backgrounds (+ optional incursion-bg.mp4)
+    backgrounds/        · earth-smash GIF, stadium-hero.jpg, seasonal month art (+ optional incursion-bg.mp4)
+    audio/              · song.mp3 — the looping background song
     members/<id>/       · profile.jpg + gallery/
     karts/<id>.png
     fonts/              · Anton, Oswald, Archivo, Space Mono, Bungee, Baloo 2 (woff2, self-hosted)
