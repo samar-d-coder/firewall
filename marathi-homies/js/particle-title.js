@@ -36,6 +36,7 @@
   var count = 0, sampled = 0;
   var hx = null, hy = null, rnd = [], ox = null, oy = null, colIdx = null;
   var blockAspect = 2.2; /* updated after sampling: text width / two-line height */
+  var burstStart = -1; /* performance.now() when the PLAY burst began; -1 = idle */
 
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
 
@@ -132,6 +133,8 @@
     var reach = Math.max(42, logoH * 0.26);
     var relax = Math.exp(-dt * 3);
     var lastColor = "";
+    var bursting = burstStart >= 0 && !reduce;
+    var bt = bursting ? clamp((performance.now() - burstStart) / 1050, 0, 1) : 0;
 
     for (var i = 0; i < count; i++) {
       var r0 = rnd[0][i], r1 = rnd[1][i], r2 = rnd[2][i], r3 = rnd[3][i];
@@ -140,8 +143,19 @@
       var y = cy + hy[i] * logoH;
       var alpha = 0.5 + r0 * 0.5;
 
+      /* PLAY burst: every particle rockets outward from its letterform,
+         filling the whole screen, then fades as the wipe takes over */
+      if (bursting) {
+        var be = 1 - Math.pow(1 - bt, 3);
+        var bang = Math.atan2(hy[i], hx[i]) + (r6 - 0.5) * 0.9;
+        var bdist = (0.35 + r2 * 0.95) * Math.max(width, height) * 0.62 * be;
+        x += Math.cos(bang) * bdist;
+        y += Math.sin(bang) * bdist - be * 34 * r4;
+        alpha *= 1 - Math.max(0, (bt - 0.55) / 0.45);
+      }
+
       /* drifting particles: rest in place, flow out along the axis, fade back home */
-      if (motion && r1 < SETTINGS.flow) {
+      if (!bursting && motion && r1 < SETTINGS.flow) {
         var period = (5 + r2 * 5) / Math.max(0.1, SETTINGS.speed);
         var u = (time / period + r3) % 1;
         var rest = 0.45;
@@ -161,13 +175,13 @@
       }
 
       /* glitter: each particle catches the light at its own rhythm */
-      if (SETTINGS.shimmer && motion) {
+      if (!bursting && SETTINGS.shimmer && motion) {
         var w = Math.sin(time * (0.8 + r4 * 2.6) + r5 * 40);
         alpha *= r6 > 0.92 ? 0.35 + 0.65 * Math.pow(Math.max(0, w), 6) * 1.6 : 0.6 + 0.4 * w;
       }
 
       /* gather into the words when they appear: in from the stream along the axis */
-      if (introT < 1) {
+      if (!bursting && introT < 1) {
         var t = clamp((introT - r3 * 0.35) / 0.65, 0, 1);
         var e = 1 - Math.pow(1 - t, 3);
         var side2 = r4 < 0.5 ? -1 : 1;
@@ -180,7 +194,7 @@
       }
 
       /* the pointer brushes particles aside; they ease back */
-      if (motion) {
+      if (!bursting && motion) {
         if (push) {
           var dx = x + ox[i] - pointer.x;
           var dy = y + oy[i] - pointer.y;
@@ -202,10 +216,11 @@
       var col = PALETTE[colIdx[i]];
       if (col !== lastColor) { ctx.fillStyle = col; lastColor = col; }
       ctx.globalAlpha = Math.min(1, alpha);
-      var sz = pr * (0.55 + r0 * 1.15);
+      var sz = pr * (0.55 + r0 * 1.15) * (bursting ? 1 + bt * 1.6 : 1);
       ctx.fillRect(x - sz / 2, y - sz / 2, sz, sz);
     }
     ctx.globalAlpha = 1;
+    if (bursting && bt >= 1) burstStart = -1;
   }
 
   function tick(now) {
@@ -260,7 +275,8 @@
   if (!reduce) raf = requestAnimationFrame(tick);
 
   window.MHParticleTitle = {
-    restart: function () { time = 0; if (reduce && ready) draw(0); },
+    burst: function () { if (!reduce && ready) burstStart = performance.now(); },
+    restart: function () { time = 0; burstStart = -1; if (reduce && ready) draw(0); },
     get points() { return sampled; },
     get ready() { return ready; }
   };

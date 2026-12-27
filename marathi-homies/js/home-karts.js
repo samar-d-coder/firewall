@@ -23,23 +23,26 @@
   };
 
   var KARTS = [
-    { name: "nunu",                   side: "left",  color: "#E23B3B", dark: "#B02323", flag: "#E23B3B", decal: "star",    num: 7,  pos: { left: "3%",  bottom: "8%" },    width: "clamp(84px, 17vw, 208px)",  lunge: "15vw",  z: 3 },
-    { name: "edgevelocity",           side: "left",  color: "#FF8A2A", dark: "#CF630F", flag: "#2B84E8", decal: "bolt",    num: 24, pos: { left: "9.5%", bottom: "17%" },   width: "clamp(76px, 15vw, 184px)",  lunge: "12vw",  z: 2 },
-    { name: "honourpills",            side: "right", color: "#7A5FB0", dark: "#5B448C", flag: null,        decal: "capsule", num: 11, pos: { right: "33%", bottom: "15.5%" }, width: "clamp(68px, 13vw, 168px)",  lunge: "-15vw", z: 2 },
-    { name: "arthurus",               side: "right", color: "#35A06F", dark: "#22744E", flag: null,        decal: "sword",   num: 9,  pos: { right: "24%", bottom: "9.5%" },  width: "clamp(72px, 14vw, 180px)",  lunge: "-12vw", z: 3 },
-    { name: "jimmy",                  side: "right", color: "#E05A26", dark: "#B03F14", flag: null,        decal: "chequer", num: 23, pos: { right: "16%", bottom: "16.5%" }, width: "clamp(68px, 12.5vw, 162px)", lunge: "-13vw", z: 2 },
-    { name: "yash",                   side: "right", color: "#6AA84F", dark: "#4C7A35", flag: null,        decal: "leaf",    num: 15, pos: { right: "8%",  bottom: "8%" },    width: "clamp(78px, 15vw, 192px)",  lunge: "-11vw", z: 4 },
-    { name: "rabbitholdscarrotright", side: "right", color: "#FF7AA8", dark: "#D94F85", flag: null,        decal: "carrot",  num: 99, pos: { right: "12.5%", bottom: "21%" }, width: "clamp(68px, 12.5vw, 160px)", lunge: "-10vw", z: 1 }
+    { name: "nunu",                   side: "left",  color: "#E23B3B", dark: "#B02323", flag: "#E23B3B", flagEdge: "#8F1D1D", flagDur: "1.9s", decal: "star",    num: 7,  pos: { left: "3%",  bottom: "13%" },    width: "clamp(84px, 17vw, 208px)",  lunge: "15vw", bob: "3.4s",  z: 3 },
+    { name: "edgevelocity",           side: "left",  color: "#FF8A2A", dark: "#CF630F", flag: "#2B84E8", flagEdge: "#14509E", flagDur: "2.3s", decal: "bolt",    num: 24, pos: { left: "9.5%", bottom: "22%" },   width: "clamp(76px, 15vw, 184px)",  lunge: "12vw", bob: "2.7s",  z: 2 },
+    { name: "honourpills",            side: "right", color: "#7A5FB0", dark: "#5B448C", flag: null,        decal: "capsule", num: 11, pos: { right: "33%", bottom: "20.5%" }, width: "clamp(68px, 13vw, 168px)",  lunge: "-15vw", bob: "4.1s", z: 2 },
+    { name: "arthurus",               side: "right", color: "#35A06F", dark: "#22744E", flag: null,        decal: "sword",   num: 9,  pos: { right: "24%", bottom: "14.5%" },  width: "clamp(72px, 14vw, 180px)",  lunge: "-12vw", bob: "3.2s", z: 3 },
+    { name: "jimmy",                  side: "right", color: "#E05A26", dark: "#B03F14", flag: null,        decal: "chequer", num: 23, pos: { right: "16%", bottom: "21.5%" }, width: "clamp(68px, 12.5vw, 162px)", lunge: "-13vw", bob: "4.5s", z: 2 },
+    { name: "yash",                   side: "right", color: "#6AA84F", dark: "#4C7A35", flag: null,        decal: "leaf",    num: 15, pos: { right: "8%",  bottom: "13%" },    width: "clamp(78px, 15vw, 192px)",  lunge: "-11vw", bob: "2.9s", z: 4 },
+    { name: "rabbitholdscarrotright", side: "right", color: "#FF7AA8", dark: "#D94F85", flag: null,        decal: "carrot",  num: 99, pos: { right: "12.5%", bottom: "26%" }, width: "clamp(68px, 12.5vw, 160px)", lunge: "-10vw", bob: "3.8s", z: 1 }
   ];
 
+  /* flag in the scroll-kart style (the footer kart on the WE page):
+     brown pole, gold ball finial, bordered cloth, name in white Baloo */
   function flagGroup(k) {
     if (!k.flag) return "";
     var len = Math.round(Math.min(46, Math.max(24, k.name.length * 6.4)));
-    return '<g class="flag-wave">' +
-      '<rect x="9" y="8" width="4.5" height="57" rx="2" fill="#3A3F47"/>' +
-      '<path d="M13,10 C32,3 48,13 67,6 L67,27 C48,34 32,24 13,31 Z" fill="' + k.flag + '"/>' +
-      '<text x="18" y="22.5" font-size="11" font-weight="800" fill="#FFFFFF" font-family="Baloo 2, sans-serif" textLength="' + len + '" lengthAdjust="spacingAndGlyphs">' + k.name + '</text>' +
-      '<circle cx="11" cy="8" r="3.2" fill="#F2C14E"/></g>';
+    return '<g class="flag-wave" style="animation-duration:' + (k.flagDur || "1.9s") + '">' +
+      '<rect x="9" y="10" width="4.5" height="55" rx="2" fill="#8A5A30"/>' +
+      '<rect x="9" y="10" width="2" height="55" rx="1" fill="#A8703C"/>' +
+      '<path d="M13.5,12 C32,5 48,15 67,8 L67,28 C48,35 32,25 13.5,32 Z" fill="' + k.flag + '" stroke="' + k.flagEdge + '" stroke-width="2"/>' +
+      '<text x="18" y="23.5" font-size="11" font-weight="800" fill="#FFFFFF" font-family="Baloo 2, sans-serif" textLength="' + len + '" lengthAdjust="spacingAndGlyphs">' + k.name + '</text>' +
+      '<circle cx="11.2" cy="9" r="4" fill="#FFD23E" stroke="#B96A00" stroke-width="1.8"/></g>';
   }
 
   /* one detailed flat kart, facing right (the right-hand crew is flipped in CSS) */
@@ -105,7 +108,7 @@
       el.style.width = k.width;
       el.style.setProperty("--lunge", k.lunge);
       el.innerHTML =
-        '<div class="kart-lunge"><div class="kart-bob" style="animation-delay:' + (idx * -0.43).toFixed(2) + 's">' +
+        '<div class="kart-lunge" style="transition-delay:' + (idx * 0.06).toFixed(2) + 's"><div class="kart-bob" style="animation-delay:' + (idx * -0.43).toFixed(2) + 's;animation-duration:' + k.bob + '">' +
         '<div class="kart-plate">' + k.name + '</div>' +
         '<div class="kart-sprite' + (k.side === "right" ? " flip" : "") + '">' + kartSVG(k) + '</div>' +
         '</div></div>';
@@ -191,16 +194,16 @@
         clash();
         later(function () {
           scene.classList.remove("is-lunging");
-          later(cycle, 2400 + Math.random() * 1200);
-        }, 560);
-      }, 340);
-    }, 680);
+          later(cycle, 4200 + Math.random() * 1800);
+        }, 760);
+      }, 640);
+    }, 980);
   }
   function idlePuffs() {
     if (landing && !landing.hidden) {
       exhaustPuff(KARTS[(Math.random() * KARTS.length) | 0]);
     }
-    later(idlePuffs, 900 + Math.random() * 1400);
+    later(idlePuffs, 1500 + Math.random() * 2200);
   }
 
   build();
@@ -211,6 +214,14 @@
 
   window.MHHomeKarts = {
     clashNow: function () { if (!reduced) clash(); },
+    smashNow: function () {
+      if (reduced) return;
+      scene.classList.add("is-lunging");
+      setTimeout(function () {
+        clash();
+        setTimeout(function () { scene.classList.remove("is-lunging"); }, 640);
+      }, 620);
+    },
     count: KARTS.length,
     names: KARTS.map(function (k) { return k.name; })
   };
