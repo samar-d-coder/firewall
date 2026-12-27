@@ -983,6 +983,124 @@ body:has(#viewArchive:not([hidden])) .grain { opacity: .045; }
 }
 .modal-close:hover { background: linear-gradient(180deg, #ffd94d, #ffa200); filter: brightness(1.07); transform: rotate(90deg); }
 
+
+/* ============================================================
+   HOME — Smash Karts menu screen (the landing, rethemed).
+   Cartoon two-Earths-smashing GIF background, blue checker menu
+   chrome, logo-style Baloo title, giant yellow PLAY button.
+   The GIF (earth-smash.gif) loops forever; a static poster swaps
+   in under prefers-reduced-motion (see landing.js).
+   ============================================================ */
+body:has(#viewHome:not([hidden])) .grain { opacity: .03; }
+.landing { background: var(--sk-blue); }
+.landing-media { transform-origin: 50% 30%; }
+.landing-shade {
+  background: linear-gradient(to bottom, rgba(10,40,90,.16) 0%, transparent 32%, transparent 58%, rgba(10,40,90,.42) 100%);
+}
+.landing-meta {
+  font-family: var(--baloo); font-weight: 800; font-size: 12px; letter-spacing: .10em;
+  color: #fff; text-transform: uppercase;
+  background: linear-gradient(180deg, #2f9bff, #1273e6);
+  border: 3px solid var(--sk-panel-edge); border-radius: 999px;
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.4), 0 4px 0 var(--sk-panel-shadow);
+  padding: 8px 18px 6px; text-shadow: 0 2px 0 rgba(13,86,173,.6);
+}
+.meta-tl { top: 22px; left: 22px; }
+.meta-tr { top: 22px; right: 22px; }
+.meta-bl { bottom: 58px; left: 22px; }
+.meta-br { bottom: 58px; right: 22px; }
+.blink-dot { background: #ffd23e; box-shadow: 0 0 0 2px rgba(255,255,255,.35); }
+.landing-coords { display: none; }
+
+.landing-center { justify-content: flex-end; padding: 76px 20px 62px; }
+.landing-kicker {
+  font-family: var(--baloo); font-weight: 800; font-size: clamp(11px, 1.5vw, 14px); letter-spacing: .14em;
+  color: #6e3c00; background: linear-gradient(180deg, #ffd94d, #ffa200);
+  border: 3px solid #b96a00; border-radius: 999px;
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.55), 0 4px 0 #b96a00;
+  padding: 9px 22px 7px; margin-bottom: 20px; transform: rotate(-2deg); max-width: 92vw;
+}
+.landing-title {
+  font-family: var(--baloo); font-weight: 800;
+  font-size: clamp(44px, min(12vw, 16.5vh), 150px); line-height: .94; letter-spacing: .01em;
+  color: #fff; transform: skewX(-4deg);
+  text-shadow: 3px 0 0 #0d56ad, -3px 0 0 #0d56ad, 0 3px 0 #0d56ad, 0 -3px 0 #0d56ad,
+               3px 3px 0 #0d56ad, -3px -3px 0 #0d56ad, 3px -3px 0 #0d56ad, -3px 3px 0 #0d56ad,
+               0 9px 0 #0a4a96;
+}
+.title-line--offset {
+  margin-left: .14em; color: #ff9d00; -webkit-text-stroke: 0;
+  text-shadow: 3px 0 0 #17181a, -3px 0 0 #17181a, 0 3px 0 #17181a, 0 -3px 0 #17181a,
+               3px 3px 0 #17181a, -3px -3px 0 #17181a, 3px -3px 0 #17181a, -3px 3px 0 #17181a,
+               0 9px 0 rgba(0,0,0,.45);
+}
+.landing-sub {
+  font-family: var(--baloo); font-weight: 600;
+  font-size: clamp(16px, 2vw, 20px); line-height: 1.45; color: #fff; max-width: 580px;
+  text-shadow: 2px 0 0 #0d56ad, -2px 0 0 #0d56ad, 0 2px 0 #0d56ad, 0 -2px 0 #0d56ad,
+               2px 2px 0 #0d56ad, -2px -2px 0 #0d56ad, 2px -2px 0 #0d56ad, -2px 2px 0 #0d56ad,
+               0 4px 0 #0a4a96;
+}
+
+/* the PLAY button */
+.enter-btn {
+  font-family: var(--baloo); font-weight: 800;
+  font-size: clamp(26px, 4.2vw, 40px); letter-spacing: .08em; text-transform: uppercase;
+  color: #fff; text-shadow: 0 3px 0 rgba(180,90,0,.5);
+  padding: 15px 62px 12px;
+  background: linear-gradient(180deg, #ffd94d, #ffa200);
+  border: 4px solid #b96a00; border-radius: 22px;
+  box-shadow: inset 0 4px 0 rgba(255,255,255,.55), inset 0 -6px 0 rgba(0,0,0,.12), 0 9px 0 #b96a00, 0 24px 44px rgba(10,40,90,.35);
+  backdrop-filter: none; overflow: visible; flex-direction: row-reverse; gap: 22px;
+  transition: transform .12s, box-shadow .12s, filter .15s;
+}
+.enter-btn::before { display: none; }
+.enter-btn:hover {
+  border-color: #b96a00; filter: brightness(1.06); transform: translateY(2px);
+  box-shadow: inset 0 4px 0 rgba(255,255,255,.55), inset 0 -6px 0 rgba(0,0,0,.12), 0 7px 0 #b96a00, 0 24px 44px rgba(10,40,90,.35);
+}
+.enter-btn:active {
+  transform: translateY(7px);
+  box-shadow: inset 0 4px 0 rgba(255,255,255,.55), inset 0 -6px 0 rgba(0,0,0,.12), 0 2px 0 #b96a00, 0 14px 30px rgba(10,40,90,.35);
+}
+.enter-arrow {
+  font-size: 0; line-height: 0; width: 0; height: 0; flex: none;
+  border-top: 12px solid transparent; border-bottom: 12px solid transparent; border-left: 21px solid #fff;
+  filter: drop-shadow(0 3px 0 rgba(180,90,0,.5));
+  transition: transform .15s;
+}
+.enter-btn:hover .enter-arrow { transform: translateX(4px); }
+.enter-corner { display: none; }
+
+.landing-footnote {
+  font-family: var(--baloo); font-weight: 700; font-size: 12px; letter-spacing: .12em; text-transform: uppercase;
+  color: #fff; text-shadow: 0 2px 0 rgba(13,86,173,.6);
+  background: linear-gradient(180deg, #2f9bff, #1273e6);
+  border: 3px solid var(--sk-panel-edge); border-radius: 999px;
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.4), 0 4px 0 var(--sk-panel-shadow);
+  padding: 8px 20px 6px;
+}
+.landing-ticker {
+  height: 42px; background: linear-gradient(180deg, #2b84e8, #1469cf);
+  border-top: 4px solid var(--sk-panel-edge); backdrop-filter: none;
+}
+.ticker-track {
+  font-family: var(--baloo); font-weight: 800; font-size: 13px; letter-spacing: .14em;
+  color: #fff; text-shadow: 0 2px 0 rgba(13,86,173,.6);
+}
+.ticker-track b { color: #ffd23e; font-weight: 800; }
+
+@media (max-width: 760px) {
+  .landing-meta { font-size: 10px; letter-spacing: .06em; padding: 6px 12px 5px; }
+  .meta-tl { top: 14px; left: 14px; }
+  .meta-tr { top: 14px; right: 14px; }
+  .meta-bl, .meta-br { display: none; }
+  .landing-center { padding: 64px 16px 60px; }
+  .landing-kicker { letter-spacing: .08em; }
+  .enter-btn { padding: 13px 46px 11px; gap: 16px; }
+  .enter-arrow { border-top-width: 10px; border-bottom-width: 10px; border-left-width: 17px; }
+}
+
 /* ---------- RESPONSIVE ---------- */
 @media (max-width: 1100px) {
   .board { grid-template-columns: repeat(4, 1fr); }

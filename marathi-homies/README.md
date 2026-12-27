@@ -18,10 +18,10 @@ e.g. `/assets/...`, `/js/...`), so serve from inside this folder.
 
 | View | Hash | What |
 | --- | --- | --- |
-| Landing — The Incursion | `/` | Full-screen doomsday hero. **ENTER THE ARCHIVE** triggers the zoom-through-the-mothership transition. |
+| Home — Earth Smash | `/` | Smash Karts menu screen: animated GIF of two cartoon Earths smashing into each other over the blue checker-tile sky, logo-style title and a giant yellow **PLAY** button that dives into the smash point and opens the archive. |
 | Birthday Archive | `/#archive` | Lanyard rail: all 25 members hang as flipping ID badges on one rail (swipe/drag/pull/click, autoplay intro) — then the Seasonal Birthday Calendar (12 art-directed months, particles per season). |
 
-Navigation is the blue top bar (HOME / BIRTHDAY ARCHIVE) with smooth scrolling between chapters (rail → calendar), a scroll progress bar, and cards that pop in as you scroll (ScrollTrigger). Everything after the landing is themed on smashkarts.io's own menu UI: Baloo 2 type, the bright-blue checker-tile background (#1b70f0), light-blue bordered panels, glossy yellow PLAY-style buttons and blue pill buttons, white outlined headings. The landing keeps its cinematic incursion look (Anton/Space Mono) and will be redesigned later; all art is original placeholder art (no game assets/logos).
+Navigation is the blue top bar (HOME / BIRTHDAY ARCHIVE) with smooth scrolling between chapters (rail → calendar), a scroll progress bar, and cards that pop in as you scroll (ScrollTrigger). The whole site (home included) is themed on smashkarts.io's own menu UI: Baloo 2 type, the bright-blue checker-tile background (#1b70f0), light-blue bordered panels, glossy yellow PLAY buttons and blue pill buttons, white outlined headings. All art is original placeholder art generated for this project (no game assets/logos); regenerate the home GIF with `python3 tools/make_earth_gif.py` (needs Pillow) or drop in your own `earth-smash.gif`.
 
 ## THE rule: one data file
 
@@ -43,7 +43,7 @@ assets/members/<id>/gallery/*.jpg      ← memory photos; then list the filename
                                           `gallery: []` array in js/members-data.js
 ```
 
-Backgrounds (`assets/backgrounds/`): `incursion-bg.jpg` for the landing,
+Backgrounds (`assets/backgrounds/`): `earth-smash.gif` (+ static `earth-smash-poster.jpg` for reduced-motion) for the landing,
 `archive-bg.jpg` for the board hero, `kart-bg.jpg` is kept in the folder but no longer used (the post-home UI is flat menu-blue like smashkarts.io).
 For a landing **video**: drop `assets/backgrounds/incursion-bg.mp4` next to the
 jpg — the `<video>` element in `index.html` takes over automatically when it can play.
@@ -83,7 +83,7 @@ marathi-homies/
 
 ## Design notes
 
-- Landing: near-black + cream + blood red, film grain, dust, torn-type ENTER zoom.
+- Home: Smash Karts menu screen — looping two-Earths-smashing GIF over checker-tile blue, skewed Baloo logo type (white + orange lines), PLAY button, pill corners and ticker band; PLAY pops the logo away and zooms into the smash point.
 - Board: Codenames flip cards, month accent colour per card, chalk-ghost month numeral, CLASSIFIED stamp.
 - Calendar: each month recolours the whole panel (accent/deep/glow) and changes the weather particles;
   empty months show an `EMPTY ARCHIVE` stamp instead of invented dates.

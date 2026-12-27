@@ -6,7 +6,7 @@
 <title>MARATHI HOMIES — Classified Birthday Archive</title>
 <meta name="description" content="Marathi Homies — a cinematic classified landing that opens into a Smash Karts themed birthday archive: badge rail and seasonal calendar for all 25 homies.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230c0d0e'/%3E%3Ctext x='32' y='44' font-family='monospace' font-size='34' font-weight='bold' fill='%23c1272d' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
-<link rel="preload" as="image" href="/assets/backgrounds/incursion-bg.jpg">
+<link rel="preload" as="image" href="/assets/backgrounds/earth-smash.gif">
 <link rel="stylesheet" href="/css/main.css">
 </head>
 <body>
@@ -33,20 +33,20 @@
 <!-- ============ LANDING / INCURSION ============ -->
 <section class="landing" id="viewHome" aria-label="Marathi Homies landing">
   <div class="landing-media" id="landingMedia">
-    <img class="landing-img" src="/assets/backgrounds/incursion-bg.jpg" alt="Abandoned city beneath a hovering alien mothership" fetchpriority="high">
+    <img class="landing-img" src="/assets/backgrounds/earth-smash.gif" alt="Two cartoon Earths smashing into each other over a blue checkerboard sky" fetchpriority="high">
     <!-- To use your own video: drop incursion-bg.mp4 into assets/backgrounds/ — it takes over automatically. -->
     <video class="landing-video" id="landingVideo" muted loop playsinline autoplay preload="metadata"
-           poster="/assets/backgrounds/incursion-bg.jpg">
+           poster="/assets/backgrounds/earth-smash-poster.jpg">
       <source src="/assets/backgrounds/incursion-bg.mp4" type="video/mp4">
     </video>
     <canvas class="landing-canvas" id="landingCanvas" aria-hidden="true"></canvas>
     <div class="landing-shade" aria-hidden="true"></div>
   </div>
 
-  <div class="landing-meta meta-tl">CLASSIFIED ARCHIVE</div>
-  <div class="landing-meta meta-tr">EST. UNKNOWN</div>
-  <div class="landing-meta meta-bl">INCIDENT: INCURSION</div>
-  <div class="landing-meta meta-br"><span class="blink-dot"></span>ACCESS RESTRICTED</div>
+  <div class="landing-meta meta-tl">MARATHI HOMIES CLUB</div>
+  <div class="landing-meta meta-tr">25 FILES ON RECORD</div>
+  <div class="landing-meta meta-bl">EST. UNKNOWN</div>
+  <div class="landing-meta meta-br"><span class="blink-dot"></span>LOBBY OPEN</div>
   <div class="landing-coords" aria-hidden="true">18.52°N&nbsp;&nbsp;73.85°E&nbsp;&nbsp;//&nbsp;&nbsp;SIGNAL&nbsp;LOCKED</div>
 
   <div class="landing-center">
@@ -55,11 +55,11 @@
       <span class="title-line" data-text="MARATHI">MARATHI</span>
       <span class="title-line title-line--offset" data-text="HOMIES">HOMIES</span>
     </h1>
-    <p class="landing-sub">25 of your favourite people, recovered from the ruins. One long scroll — every birthday on record.</p>
-    <button class="enter-btn" id="enterBtn" type="button">
+    <p class="landing-sub">25 of your favourite people. Two Earths. One long scroll — every birthday on record. Let's race!</p>
+    <button class="enter-btn" id="enterBtn" type="button" aria-label="Enter the Marathi Homies archive">
       <span class="enter-corner tl"></span><span class="enter-corner tr"></span>
       <span class="enter-corner bl"></span><span class="enter-corner br"></span>
-      <span class="enter-label">ENTER THE ARCHIVE</span>
+      <span class="enter-label">PLAY</span>
       <span class="enter-arrow" aria-hidden="true">→</span>
     </button>
     <p class="landing-footnote" id="landingFootnote">SOUND OFF&nbsp;&nbsp;·&nbsp;&nbsp;LIGHTS LOW&nbsp;&nbsp;·&nbsp;&nbsp;BOARD AHEAD</p>
