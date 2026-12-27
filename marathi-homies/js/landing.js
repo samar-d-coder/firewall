@@ -1,4 +1,4 @@
-/* Landing — intro typography, dust, parallax, and the incursion zoom entry. */
+/* Landing — Smash Karts menu home: logo intro, dust, parallax, PLAY zoom into the Earth smash. */
 (function () {
   "use strict";
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -28,11 +28,15 @@
   }).join("");
   document.getElementById("landingTicker").innerHTML = tickerItems + tickerItems;
   document.getElementById("landingFootnote").textContent =
-    window.MH_MEMBERS.length + " IDENTITIES RECOVERED · BOARD AHEAD · LIGHTS LOW";
+    window.MH_MEMBERS.length + " HOMIES ON THE GRID · LIGHTS OUT · LET'S RACE";
 
   /* dust particles */
   var dustFx = window.MHParticles.dust(document.getElementById("landingCanvas"));
   dustFx.start();
+
+  /* reduced motion: freeze the GIF on its impact poster frame */
+  var landingImg = landing.querySelector(".landing-img");
+  if (reduced && landingImg) landingImg.src = "/assets/backgrounds/earth-smash-poster.jpg";
 
   /* optional video takeover — plays only if incursion-bg.mp4 has been dropped in */
   var video = document.getElementById("landingVideo");
@@ -51,7 +55,7 @@
         { opacity: 0, y: 90, rotateX: -70 },
         { opacity: 1, y: 0, rotateX: 0, duration: 0.9, stagger: 0.045, ease: "back.out(1.5)", clearProps: "transform" }, 0.35)
       .fromTo(".landing-sub", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6 }, 0.9)
-      .fromTo(".enter-btn", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.6 }, 1.05)
+      .fromTo(".enter-btn", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.6, clearProps: "transform,opacity" }, 1.05)
       .fromTo(".landing-footnote", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 1.2)
       .fromTo(".landing-meta, .landing-coords, .landing-ticker",
         { opacity: 0 }, { opacity: 1, duration: 0.8, stagger: 0.08 }, 0.7);
@@ -84,18 +88,15 @@
     /* 1 — chrome drains away */
     tl.to(".landing-meta, .landing-coords, .landing-ticker, .landing-kicker, .landing-footnote",
         { opacity: 0, duration: 0.4, ease: "power2.out" }, 0)
-      /* 2 — typography tears apart: skew, jitter, stretch, blur */
+      /* 2 — the logo pops away, cartoon style */
       .to(".enter-btn", { opacity: 0, y: 16, duration: 0.3 }, 0)
       .to(".landing-sub", { opacity: 0, duration: 0.3 }, 0)
       .to(".title-line .ch", {
-        duration: 0.9, stagger: 0.035, ease: "power2.in",
-        x: function () { return (Math.random() - 0.5) * 130; },
-        y: function () { return (Math.random() - 0.5) * 60; },
-        skewX: function () { return (Math.random() - 0.5) * 38; },
-        scaleY: 1.35, opacity: 0, filter: "blur(6px)"
+        duration: 0.55, stagger: 0.03, ease: "back.in(1.3)",
+        y: -34, scale: 0.55, opacity: 0
       }, 0.15)
-      /* 3 — camera dives into the incursion */
-      .to(media, { scale: 2.9, x: 0, y: 0, duration: 2.1, ease: "power3.in" }, 0.35)
+      /* 3 — camera dives into the Earth smash point */
+      .to(media, { scale: 2.6, x: 0, y: 0, duration: 2.1, ease: "power3.in" }, 0.35)
       .to(".landing-shade", { opacity: 0, duration: 1.2 }, 0.8)
       /* 4 — white-hot flash swallows the frame */
       .to({}, { duration: 0.25 })
