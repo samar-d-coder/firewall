@@ -134,11 +134,6 @@ a { color: inherit; text-decoration: none; }
   background: repeating-conic-gradient(#17181a 0% 25%, #fff8e7 0% 50%) 0 0 / 14px 14px;
 }
 .topnav-brand { display: flex; align-items: center; gap: 12px; }
-.topnav-mark {
-  font-family: var(--anton); font-size: 15px; color: var(--kart-yellow); background: #17181a; border-radius: 6px;
-  padding: 4px 8px 2px; letter-spacing: .04em;
-}
-.topnav-word { font-family: var(--bungee); font-weight: 400; letter-spacing: .08em; font-size: 13px; color: #17181a; text-shadow: 2px 2px 0 rgba(255,255,255,.35); }
 .topnav-links { display: flex; gap: 6px; }
 .topnav-links a {
   font-family: var(--bungee); font-size: 11px; letter-spacing: .1em; padding: 10px 13px;
@@ -725,17 +720,15 @@ body:has(#viewArchive:not([hidden])) .grain { opacity: .045; }
   box-shadow: 0 4px 0 rgba(10,74,150,.55);
 }
 .topnav::after { display: none; }
-.topnav-mark {
-  font-family: var(--baloo); font-weight: 800; font-size: 15px; color: #6e3c00;
-  background: linear-gradient(180deg, #ffd94d, #ffa200);
-  border: 2px solid #b96a00; border-radius: 10px;
-  box-shadow: inset 0 2px 0 rgba(255,255,255,.6), 0 3px 0 #b96a00;
-  padding: 3px 10px 1px;
-}
-.topnav-word {
-  font-family: var(--baloo); font-weight: 800; font-size: 16px; letter-spacing: .03em; color: #fff;
+/* brand wordmark: stacked SK-style MARATHI HOMIES lettering, no plate box */
+.topnav-wordmark { display: inline-flex; flex-direction: column; line-height: .94; transform: skewX(-10deg); font-family: var(--baloo); font-weight: 800; text-transform: uppercase; transition: transform .15s; }
+.topnav-wordmark .wm-1, .topnav-wordmark .wm-2 {
+  font-size: clamp(15px, 3.4vw, 20px); letter-spacing: .05em;
   text-shadow: 2px 0 0 #0d56ad, -2px 0 0 #0d56ad, 0 2px 0 #0d56ad, 0 -2px 0 #0d56ad, 2px 2px 0 #0d56ad, -2px -2px 0 #0d56ad, 2px -2px 0 #0d56ad, -2px 2px 0 #0d56ad, 0 4px 0 #0a4a96;
 }
+.topnav-wordmark .wm-1 { color: #fff; }
+.topnav-wordmark .wm-2 { color: #ffd23e; margin-left: .55em; }
+.topnav-brand:hover .topnav-wordmark { transform: skewX(-10deg) translateY(1px); }
 .topnav-links a {
   font-family: var(--baloo); font-weight: 800; font-size: 14px; letter-spacing: .04em;
   color: #fff; border-radius: 999px; padding: 8px 16px 6px;
@@ -1523,12 +1516,6 @@ body:has(#viewHome:not([hidden])) .grain { opacity: .03; }
 .music-toggle:not(.is-off) .eq i:nth-child(4) { animation-delay: .1s; }
 @keyframes eqBounce { 0%, 100% { height: 26%; } 50% { height: 100%; } }
 
-/* ---------- SCRAPBOOK STICKER LAYER (WE page background) ---------- */
-.view-archive { position: relative; }
-.view-archive .wrap { position: relative; z-index: 1; }
-.scrapbook-layer { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
-.scrapbook-sticker { position: absolute; height: auto; opacity: var(--op, .92); filter: drop-shadow(0 8px 14px rgba(2, 12, 34, .5)); }
-
 @media (prefers-reduced-motion: reduce) {
   .enter-btn, .enter-btn::after, .music-toggle .eq i { animation: none; }
 }
@@ -1540,7 +1527,6 @@ body:has(#viewHome:not([hidden])) .grain { opacity: .03; }
 @media (max-width: 760px) {
   .topnav { padding: 0 14px; }
   .topnav-meta { display: none; }
-  .topnav-word { display: none; }
   .topnav-links a { padding: 9px 8px; letter-spacing: .14em; font-size: 10px; }
   .meta-tl { top: 18px; left: 18px; } .meta-tr { top: 18px; right: 18px; }
   .meta-bl { left: 18px; bottom: 48px; } .meta-br { right: 18px; bottom: 48px; }
