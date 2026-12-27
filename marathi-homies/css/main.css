@@ -199,7 +199,10 @@ a { color: inherit; text-decoration: none; }
   .kart-lunge { transition: none; }
 }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
-.home-hero-art { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -54%); width: min(94vw, 720px); max-width: none; height: auto; z-index: -1; pointer-events: none; user-select: none; -webkit-user-drag: none; filter: drop-shadow(0 0 16px rgba(255,255,255,.5)) drop-shadow(0 0 44px rgba(110,195,255,.4)); }
+.home-hero-art { position: relative; z-index: 0; width: min(94vw, 720px, 90vh); max-width: 100%; height: auto; margin-bottom: -4vh; pointer-events: none; user-select: none; -webkit-user-drag: none; filter: drop-shadow(0 0 16px rgba(255,255,255,.5)) drop-shadow(0 0 44px rgba(110,195,255,.4)); }
+@media (max-width: 700px) {
+  .home-hero-art { width: min(96vw, 92vh); margin-bottom: -3vh; }
+}
 .landing-shade {
   position: absolute; inset: 0;
   background:
@@ -1065,7 +1068,7 @@ body:has(#viewHome:not([hidden])) .grain { opacity: .03; }
 .blink-dot { background: #ffd23e; box-shadow: 0 0 0 2px rgba(255,255,255,.35); }
 .landing-coords { display: none; }
 
-.landing-center { justify-content: flex-end; padding: 76px 20px 62px; }
+.landing-center { justify-content: flex-end; padding: 76px 20px 54px; }
 .landing-kicker {
   font-family: var(--baloo); font-weight: 800; font-size: clamp(11px, 1.5vw, 14px); letter-spacing: .14em;
   color: #6e3c00; background: linear-gradient(180deg, #ffd94d, #ffa200);
@@ -1075,21 +1078,21 @@ body:has(#viewHome:not([hidden])) .grain { opacity: .03; }
 }
 .landing-title {
   font-family: var(--baloo); font-weight: 800;
-  font-size: clamp(54px, min(13vw, 17.5vh), 172px); line-height: .92; letter-spacing: .01em;
+  font-size: clamp(40px, min(11vw, 14vh), 132px); line-height: .92; letter-spacing: .01em;
   color: transparent; transform: skewX(-6deg) rotate(-1.2deg);
 }
 /* glass lettering: translucent fills clipped to the glyphs, so the gang
    art behind the name shows through the letters; white rims + hard blue
    drop shadows keep them readable over the space backdrop */
 .title-line {
-  background: linear-gradient(180deg, rgba(255,255,255,.66) 0%, rgba(205,232,255,.32) 55%, rgba(255,255,255,.5) 100%);
+  background: linear-gradient(180deg, rgba(255,255,255,.72) 0%, rgba(205,232,255,.42) 55%, rgba(255,255,255,.58) 100%);
   -webkit-background-clip: text; background-clip: text;
   -webkit-text-stroke: 2.5px rgba(255,255,255,.92); paint-order: stroke fill;
   filter: drop-shadow(0 6px 0 #0a4a96) drop-shadow(0 14px 24px rgba(2, 10, 30, .55));
 }
 .title-line--offset {
   margin-left: .3em;
-  background: linear-gradient(115deg, rgba(255,255,255,.6) 0%, rgba(255,255,255,.18) 36%, rgba(255,216,120,.52) 60%, rgba(255,255,255,.3) 100%);
+  background: linear-gradient(115deg, rgba(255,255,255,.62) 0%, rgba(255,255,255,.26) 36%, rgba(255,216,120,.55) 60%, rgba(255,255,255,.34) 100%);
   -webkit-background-clip: text; background-clip: text;
   -webkit-text-stroke: 2.5px rgba(255,255,255,.95); paint-order: stroke fill;
   filter: drop-shadow(0 7px 0 #0a4a96) drop-shadow(0 16px 26px rgba(2, 10, 30, .55));
