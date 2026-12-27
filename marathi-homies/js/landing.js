@@ -48,6 +48,7 @@
     if (!hasGsap || reduced) return;
     var tl = gsap.timeline({ defaults: { ease: "power3.out" } });
     tl.fromTo(media, { scale: 1.14 }, { scale: 1, duration: 2.4, ease: "power2.out" }, 0)
+      .fromTo(".home-hero-art", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.9, ease: "power3.out", clearProps: "transform" }, 0.25)
       .fromTo(".title-line .ch",
         { opacity: 0, y: 90, rotateX: -70 },
         { opacity: 1, y: 0, rotateX: 0, duration: 0.9, stagger: 0.045, ease: "back.out(1.5)", clearProps: "transform" }, 0.35)
