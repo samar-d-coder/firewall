@@ -27,8 +27,6 @@
     return "<span><b>//</b> " + m.name.toUpperCase() + " — " + window.MH.dateLabel(m) + "</span>";
   }).join("");
   document.getElementById("landingTicker").innerHTML = tickerItems + tickerItems;
-  document.getElementById("landingFootnote").textContent =
-    window.MH_MEMBERS.length + " HOMIES ON THE GRID · LIGHTS OUT · LET'S RACE";
 
   /* dust particles */
   var dustFx = window.MHParticles.dust(document.getElementById("landingCanvas"));
@@ -50,14 +48,12 @@
     if (!hasGsap || reduced) return;
     var tl = gsap.timeline({ defaults: { ease: "power3.out" } });
     tl.fromTo(media, { scale: 1.14 }, { scale: 1, duration: 2.4, ease: "power2.out" }, 0)
-      .fromTo(".landing-kicker", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.7 }, 0.25)
       .fromTo(".title-line .ch",
         { opacity: 0, y: 90, rotateX: -70 },
         { opacity: 1, y: 0, rotateX: 0, duration: 0.9, stagger: 0.045, ease: "back.out(1.5)", clearProps: "transform" }, 0.35)
       .fromTo(".landing-sub", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6 }, 0.9)
       .fromTo(".enter-btn", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.6, clearProps: "transform,opacity" }, 1.05)
-      .fromTo(".landing-footnote", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 1.2)
-      .fromTo(".landing-meta, .landing-coords, .landing-ticker",
+      .fromTo(".landing-coords, .landing-ticker",
         { opacity: 0 }, { opacity: 1, duration: 0.8, stagger: 0.08 }, 0.7);
   }
 
@@ -90,7 +86,7 @@
 
     var tl = gsap.timeline({ onComplete: finishEnter, defaults: { ease: "power3.in" } });
     /* 1 — chrome drains away, the logo pops */
-    tl.to(".landing-meta, .landing-coords, .landing-ticker, .landing-kicker, .landing-footnote",
+    tl.to(".landing-coords, .landing-ticker",
         { opacity: 0, duration: 0.35, ease: "power2.out" }, 0)
       .to(".enter-btn", { opacity: 0, y: 16, duration: 0.25 }, 0)
       .to(".landing-sub", { opacity: 0, duration: 0.25 }, 0)
@@ -123,7 +119,7 @@
       gsap.set(media, { clearProps: "transform,filter" });
       gsap.set(".landing-shade", { clearProps: "opacity" });
       gsap.set(".title-line .ch", { clearProps: "all" });
-      gsap.set(".landing-meta, .landing-coords, .landing-ticker, .landing-kicker, .landing-sub, .landing-footnote, .enter-btn", { clearProps: "all" });
+      gsap.set(".landing-coords, .landing-ticker, .landing-sub, .enter-btn", { clearProps: "all" });
       gsap.set([playKart, playBurst], { clearProps: "all" });
       gsap.set(landing, { clearProps: "transform" });
       gsap.set(checkerWipe, { clearProps: "transform" });

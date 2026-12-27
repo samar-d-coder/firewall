@@ -101,10 +101,10 @@ for _ in range(46):
 
 # spark particles (deterministic)
 SPARKS = []
-for i in range(30):
+for i in range(46):
     ang = (i / 30) * math.pi * 2 + random.uniform(-0.1, 0.1)
-    spd = random.uniform(140, 420)
-    SPARKS.append((ang, spd, random.choice([(255, 255, 255), (255, 214, 64), (255, 145, 0), (120, 230, 255), (140, 240, 170)]), random.uniform(3, 8)))
+    spd = random.uniform(190, 600)
+    SPARKS.append((ang, spd, random.choice([(255, 255, 255), (255, 214, 64), (255, 145, 0), (120, 230, 255), (140, 240, 170)]), random.uniform(4, 11)))
 
 def star_points(cx, cy, r_out, r_in, rot, spikes=4):
     pts = []
@@ -168,7 +168,7 @@ def render(i):
         squash = 1.0
     elif p < 0.50:
         lx = W / 2 - IMPACT_OFF
-        squash = 1.0 - 0.10 * ((p - 0.42) / 0.08)  # squash x on contact
+        squash = 1.0 - 0.16 * ((p - 0.42) / 0.08)  # squash x on contact
     else:
         q = (p - 0.50) / 0.50
         e = 1 - (1 - q) ** 3
@@ -181,7 +181,7 @@ def render(i):
     # shake just after impact
     shx = shy = 0
     if IMPACT_I <= i <= IMPACT_I + 6:
-        amp = 9 * (1 - (i - IMPACT_I) / 7)
+        amp = 16 * (1 - (i - IMPACT_I) / 7)
         shx = int(amp * math.sin(i * 12.9)); shy = int(amp * math.cos(i * 9.7))
     img = draw_bg(i, t)
     d = ImageDraw.Draw(img)
@@ -204,8 +204,8 @@ def render(i):
         for k, delay in enumerate([0, 5]):
             a2 = age - delay
             if 0 <= a2 <= 16:
-                rr = (30 + a2 * 17) * SS
-                alpha = max(0, 210 - a2 * 13)
+                rr = (34 + a2 * 26) * SS
+                alpha = max(0, 240 - a2 * 11)
                 d.ellipse([cxm - rr, cym - rr * 0.72, cxm + rr, cym + rr * 0.72], outline=(255, 255, 255, alpha), width=(6 - k * 2) * SS // 2)
         # sparks + debris
         if age <= 20:
@@ -218,10 +218,14 @@ def render(i):
                 alpha = max(0, 255 - age * 12)
                 d.ellipse([x * SS - r, y * SS - r, x * SS + r, y * SS + r], fill=col + (alpha,))
         # starburst flash
-        if age <= 9:
-            grow = min(1.0, age / 2 + 0.2) * (1 - age / 11)
+        if age <= 2:
+            fa = int(235 * (1 - age / 3))
+            fr = (120 + age * 55) * SS
+            d.ellipse([cxm - fr, cym - fr * 0.8, cxm + fr, cym + fr * 0.8], fill=(255, 255, 255, fa))
+        if age <= 11:
+            grow = min(1.0, age / 2 + 0.2) * (1 - age / 13)
             if grow > 0:
-                r_out = 190 * SS * grow
+                r_out = 232 * SS * grow
                 rot = 0.3 + age * 0.06
                 pts = [(x, y) for (x, y) in star_points(W / 2, CY, r_out / SS, r_out / SS * 0.38, rot, spikes=8)]
                 pts = [(x * SS, y * SS) for (x, y) in pts]
