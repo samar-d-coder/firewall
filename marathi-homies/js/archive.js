@@ -47,6 +47,10 @@
       '<span class="dt-open">OPEN FILE →</span></button>';
   }
 
+  var SEASON_BG = { january: "winter", february: "spring", march: "spring", april: "summer",
+    may: "summer", june: "monsoon", july: "monsoon", august: "monsoon", september: "monsoon",
+    october: "autumn", november: "autumn", december: "winter" };
+
   function selectMonth(monthId, animate) {
     var mo = MH.monthById(monthId);
     if (!mo || monthId === currentMonth && animate === false) return;
@@ -61,6 +65,7 @@
     panelEl.style.setProperty("--m-accent", mo.accent);
     panelEl.style.setProperty("--m-deep", mo.deep);
     panelEl.style.setProperty("--m-glow", mo.glow);
+    panelEl.style.setProperty("--m-bg", 'url("/assets/backgrounds/season-' + (SEASON_BG[monthId] || "spring") + '.jpg")');
     document.getElementById("seasonGhost").textContent = mo.num;
     document.getElementById("seasonKicker").textContent = "SEASON " + mo.num + " — " + mo.season.toUpperCase();
     document.getElementById("seasonName").textContent = mo.name.toUpperCase();
