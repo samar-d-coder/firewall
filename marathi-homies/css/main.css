@@ -199,6 +199,7 @@ a { color: inherit; text-decoration: none; }
   .kart-lunge { transition: none; }
 }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.home-hero-art { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -54%); width: min(94vw, 720px); max-width: none; height: auto; z-index: -1; pointer-events: none; user-select: none; -webkit-user-drag: none; }
 .landing-shade {
   position: absolute; inset: 0;
   background:
@@ -1457,6 +1458,10 @@ body:has(#viewHome:not([hidden])) .grain { opacity: .03; }
 .music-toggle:hover { transform: translateY(-1px); }
 .music-toggle:active { transform: translateY(2px); box-shadow: 0 2px 0 #0a4a96; }
 .music-toggle.is-off { opacity: .7; }
+@media (max-width: 700px) {
+  /* phones: pill sits at the top, just under the navbar by the HOME / WE buttons */
+  .music-toggle { top: calc(var(--nav-h) + 10px); bottom: auto; right: 12px; }
+}
 @media (prefers-reduced-motion: reduce) {
   .music-card, .music-popup.is-leaving, .music-popup.is-leaving .music-card { animation: none; }
 }
