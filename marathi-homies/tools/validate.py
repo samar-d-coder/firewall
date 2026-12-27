@@ -20,7 +20,7 @@ EXPECTED = {
     "KK": ("june", 14), "Prachi": ("june", 19),
     "Tejal": ("august", 16),
     "Gargi": ("september", 22),
-    "Akshay & Gandhi": ("october", None), "Soham": ("october", 29), "Vaishnavi": ("october", 29), "Anagha": ("october", 31),
+    "Akshay": ("october", 2), "Soham": ("october", 29), "Vaishnavi": ("october", 29), "Anagha": ("october", 31),
     "Ayush": ("november", 1), "Abhishek": ("november", 2), "Sahas & Rick": ("november", 27),
 }
 

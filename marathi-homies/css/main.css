@@ -17,6 +17,8 @@
 @font-face { font-family: "Baloo 2"; src: url("/assets/fonts/baloo2-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
 @font-face { font-family: "Baloo 2"; src: url("/assets/fonts/baloo2-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 @font-face { font-family: "Baloo 2"; src: url("/assets/fonts/baloo2-800.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+@font-face { font-family: "Baloo 2"; src: url("/assets/fonts/baloo2-dev-700.woff2") format("woff2"); font-weight: 700; font-display: swap; unicode-range: U+0900-097F; }
+@font-face { font-family: "Baloo 2"; src: url("/assets/fonts/baloo2-dev-800.woff2") format("woff2"); font-weight: 800; font-display: swap; unicode-range: U+0900-097F; }
 
 :root {
   --black: #0c0d0e;
@@ -1300,6 +1302,33 @@ body:has(#viewHome:not([hidden])) .grain { opacity: .03; }
 @media (prefers-reduced-motion: reduce) {
   .smoke-puff { display: none; }
   .kart-flag-cloth { animation: none; }
+}
+
+
+/* hero: framed photo fitted to the screen (nothing cropped), title in the corner */
+.archive-hero { display: block; }
+.archive-hero > img, .archive-hero-shade { display: none; }
+.archive-hero-inner {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  min-height: 100svh; text-align: center; padding: 100px 0 44px;
+}
+.hero-corner { position: absolute; top: 86px; left: 0; z-index: 3; max-width: 430px; text-align: left; }
+.archive-title { font-size: clamp(38px, 5.2vw, 62px); }
+.archive-lede { max-width: 360px; font-size: 17px; }
+.hero-photo {
+  margin: 0; width: min(1120px, 92vw, calc((100svh - 210px) * 16 / 9));
+  border: 4px solid var(--sk-panel-edge); border-radius: 24px; overflow: hidden;
+  background: var(--sk-panel);
+  box-shadow: 0 10px 0 var(--sk-panel-shadow), 0 30px 60px rgba(8,52,110,.4);
+  transform: rotate(-1deg);
+}
+.hero-photo img { width: 100%; height: auto; display: block; }
+.subnav { justify-content: center; margin-top: 26px; padding-top: 0; }
+@media (max-width: 760px) {
+  .hero-corner { top: 78px; max-width: 78vw; }
+  .archive-title { font-size: 34px; }
+  .archive-lede { font-size: 15px; max-width: 300px; }
+  .hero-photo { width: min(94vw, calc((100svh - 320px) * 16 / 9)); }
 }
 
 /* ---------- RESPONSIVE ---------- */

@@ -50,7 +50,7 @@ window.MH_MEMBERS = [
 
   { id: "gargi",         name: "Gargi",           month: "september", day: 22,   kartColor: "#7d9b4e", profileImage: "/assets/members/gargi/profile.jpg",         kartImage: "/assets/karts/gargi.png",         gallery: [], description: "" },
 
-  { id: "akshay-gandhi", name: "Akshay & Gandhi", month: "october",   day: null, kartColor: "#c96a2e", profileImage: "/assets/members/akshay-gandhi/profile.jpg", kartImage: "/assets/karts/akshay-gandhi.png", gallery: [], description: "" },
+  { id: "akshay-gandhi", name: "Akshay", month: "october",   day: 2, kartColor: "#c96a2e", profileImage: "/assets/members/akshay-gandhi/profile.jpg", kartImage: "/assets/karts/akshay-gandhi.png", gallery: [], description: "" },
   { id: "soham",         name: "Soham",           month: "october",   day: 29,   kartColor: "#4d7fa8", profileImage: "/assets/members/soham/profile.jpg",         kartImage: "/assets/karts/soham.png",         gallery: [], description: "" },
   { id: "vaishnavi",     name: "Vaishnavi",       month: "october",   day: 29,   kartColor: "#3da8c9", profileImage: "/assets/members/vaishnavi/profile.jpg",     kartImage: "/assets/karts/vaishnavi.png",     gallery: [], description: "" },
   { id: "anagha",        name: "Anagha",          month: "october",   day: 31,   kartColor: "#a84d8f", profileImage: "/assets/members/anagha/profile.jpg",        kartImage: "/assets/karts/anagha.png",        gallery: [], description: "" },
