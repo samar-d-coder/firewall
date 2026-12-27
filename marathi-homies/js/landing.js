@@ -51,7 +51,6 @@
       .fromTo(".title-line .ch",
         { opacity: 0, y: 90, rotateX: -70 },
         { opacity: 1, y: 0, rotateX: 0, duration: 0.9, stagger: 0.045, ease: "back.out(1.5)", clearProps: "transform" }, 0.35)
-      .fromTo(".landing-sub", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6 }, 0.9)
       .fromTo(".enter-btn", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.6, clearProps: "transform,opacity" }, 1.05)
       .fromTo(".landing-coords, .landing-ticker",
         { opacity: 0 }, { opacity: 1, duration: 0.8, stagger: 0.08 }, 0.7);
@@ -89,7 +88,6 @@
     tl.to(".landing-coords, .landing-ticker",
         { opacity: 0, duration: 0.35, ease: "power2.out" }, 0)
       .to(".enter-btn", { opacity: 0, y: 16, duration: 0.25 }, 0)
-      .to(".landing-sub", { opacity: 0, duration: 0.25 }, 0)
       .to(".title-line .ch", {
         duration: 0.55, stagger: 0.03, ease: "back.in(1.3)",
         y: -34, scale: 0.55, opacity: 0
@@ -119,7 +117,7 @@
       gsap.set(media, { clearProps: "transform,filter" });
       gsap.set(".landing-shade", { clearProps: "opacity" });
       gsap.set(".title-line .ch", { clearProps: "all" });
-      gsap.set(".landing-coords, .landing-ticker, .landing-sub, .enter-btn", { clearProps: "all" });
+      gsap.set(".landing-coords, .landing-ticker, .enter-btn", { clearProps: "all" });
       gsap.set([playKart, playBurst], { clearProps: "all" });
       gsap.set(landing, { clearProps: "transform" });
       gsap.set(checkerWipe, { clearProps: "transform" });

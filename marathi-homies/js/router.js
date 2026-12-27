@@ -119,6 +119,27 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", onScroll, { passive: true });
 
+  /* comic smoke puffs trailing the scroll kart: PUFF! BOOM! KABOOSH! */
+  if (scrollKart && !reduced) {
+    var puffWords = ["PUFF!", "BOOM!", "KABOOSH!", "POOF!"];
+    var puffIdx = 0;
+    setInterval(function () {
+      if (document.hidden || current !== "page") return;
+      puffIdx++;
+      var puff = document.createElement("span");
+      var plain = puffIdx % 3 === 0;
+      puff.className = "smoke-puff" + (plain ? " plain" : "");
+      if (!plain) {
+        var word = puffWords[(puffIdx - 1) % puffWords.length];
+        puff.textContent = word;
+        if (word === "BOOM!" || word === "KABOOSH!") puff.classList.add("boom");
+      }
+      puff.addEventListener("animationend", function () { puff.remove(); });
+      setTimeout(function () { if (puff.parentNode) puff.remove(); }, 1500);
+      scrollKart.appendChild(puff);
+    }, 780);
+  }
+
   /* ---------- public show() ---------- */
   function show(view, opts) {
     opts = opts || {};
