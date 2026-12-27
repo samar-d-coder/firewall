@@ -1101,6 +1101,108 @@ body:has(#viewHome:not([hidden])) .grain { opacity: .03; }
   .enter-arrow { border-top-width: 10px; border-bottom-width: 10px; border-left-width: 17px; }
 }
 
+
+/* ============================================================
+   WE HERO + SEASONAL CALENDAR ART + SCROLL KART + PLAY FX
+   ============================================================ */
+
+/* hero: "WE / THE HOMIES" with the gang poster centred */
+.archive-hero-inner { text-align: center; padding: 64px 0 56px; }
+.archive-hero-inner .eyebrow { margin-inline: auto; }
+.archive-title { font-size: clamp(42px, 7.5vw, 88px); }
+.archive-title > span { display: block; }
+.archive-title .hero-we {
+  font-size: 1.55em; line-height: .9; color: #fff;
+  text-shadow: 3px 0 0 #0d56ad, -3px 0 0 #0d56ad, 0 3px 0 #0d56ad, 0 -3px 0 #0d56ad,
+               3px 3px 0 #0d56ad, -3px -3px 0 #0d56ad, 3px -3px 0 #0d56ad, -3px 3px 0 #0d56ad,
+               0 9px 0 #0a4a96;
+}
+.archive-lede { margin-inline: auto; }
+.hero-photo {
+  margin: 36px auto 0; width: min(450px, 88vw);
+  transform: rotate(-1.2deg);
+  border: 4px solid var(--sk-panel-edge); border-radius: 24px; overflow: hidden;
+  background: var(--sk-panel);
+  box-shadow: 0 10px 0 var(--sk-panel-shadow), 0 30px 60px rgba(8,52,110,.35);
+  transition: transform .35s cubic-bezier(.3,1.4,.5,1);
+}
+.hero-photo:hover { transform: rotate(0deg) scale(1.015); }
+.hero-photo img { width: 100%; height: auto; }
+.subnav { justify-content: center; }
+
+/* calendar panel: seasonal kart-track artwork behind the month tint */
+.season-panel {
+  background-image:
+    radial-gradient(90% 120% at 88% -10%, color-mix(in srgb, var(--m-accent) 26%, transparent), transparent 55%),
+    linear-gradient(165deg, color-mix(in srgb, var(--m-deep) 84%, transparent), color-mix(in srgb, var(--m-deep) 93%, #000) 78%),
+    var(--m-bg, linear-gradient(#1469cf, #1469cf));
+  background-color: var(--m-deep);
+  background-size: cover; background-position: center;
+}
+
+/* scroll kart: races the bottom road as you scroll the page */
+.scroll-kart-track {
+  position: fixed; left: 0; right: 0; bottom: 0; height: 54px; z-index: 95;
+  pointer-events: none;
+  background: linear-gradient(to top, rgba(9,44,96,.5), transparent);
+}
+.scroll-kart-track::before {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 15px; height: 5px;
+  background: repeating-linear-gradient(90deg, rgba(255,255,255,.85) 0 26px, transparent 26px 52px);
+}
+.scroll-kart-track::after {
+  content: ""; position: absolute; right: 16px; bottom: 16px; width: 30px; height: 30px;
+  border: 3px solid #fff; border-radius: 6px;
+  background: repeating-conic-gradient(#17181a 0% 25%, #fff8e7 0% 50%) 0 0 / 12px 12px;
+}
+.scroll-kart {
+  position: fixed; left: 0; bottom: 20px; width: 112px; z-index: 96;
+  pointer-events: none; will-change: transform;
+  transform: translate3d(10px, 0, 0);
+}
+.scroll-kart img {
+  width: 100%; display: block;
+  filter: drop-shadow(0 6px 6px rgba(8,40,90,.45));
+  animation: kart-bob .5s ease-in-out infinite alternate;
+}
+@keyframes kart-bob {
+  from { transform: translateY(0) rotate(-1deg); }
+  to   { transform: translateY(-3px) rotate(1deg); }
+}
+@media (max-width: 640px) {
+  .scroll-kart { width: 84px; bottom: 16px; }
+  .scroll-kart-track { height: 46px; }
+}
+
+/* PLAY transition: kart launch, starburst, chequered-flag wipe */
+.play-kart {
+  position: fixed; left: 0; top: 54%; width: min(480px, 64vw);
+  z-index: 260; opacity: 0; pointer-events: none;
+}
+.play-kart img { width: 100%; display: block; filter: drop-shadow(0 14px 18px rgba(8,40,90,.4)); }
+.play-kart::before {
+  content: ""; position: absolute; right: 86%; top: 16%; width: 130%; height: 66%;
+  background: repeating-linear-gradient(0deg, transparent 0 16px, rgba(255,255,255,.55) 16px 20px);
+  -webkit-mask-image: linear-gradient(to left, black, transparent 85%);
+          mask-image: linear-gradient(to left, black, transparent 85%);
+}
+.play-burst {
+  position: fixed; left: 50%; top: 46%; width: 48vmin; aspect-ratio: 1;
+  z-index: 265; opacity: 0; pointer-events: none;
+  transform: translate(-50%, -50%);
+  background: linear-gradient(45deg, #ffb300, #ff7a1a);
+  clip-path: polygon(50% 0%, 59% 30%, 83% 12%, 68% 38%, 100% 50%, 68% 62%, 83% 88%, 59% 70%, 50% 100%, 41% 70%, 17% 88%, 32% 62%, 0% 50%, 32% 38%, 17% 12%, 41% 30%);
+}
+.play-burst::after {
+  content: ""; position: absolute; inset: 27%; background: #fff;
+  clip-path: polygon(50% 0%, 59% 30%, 83% 12%, 68% 38%, 100% 50%, 68% 62%, 83% 88%, 59% 70%, 50% 100%, 41% 70%, 17% 88%, 32% 62%, 0% 50%, 32% 38%, 17% 12%, 41% 30%);
+}
+.checker-wipe {
+  position: fixed; inset: 0; z-index: 400; pointer-events: none;
+  transform: scaleY(0); transform-origin: bottom;
+  background: repeating-conic-gradient(#15171a 0% 25%, #fff8e7 0% 50%) 0 0 / 64px 64px;
+}
+
 /* ---------- RESPONSIVE ---------- */
 @media (max-width: 1100px) {
   .board { grid-template-columns: repeat(4, 1fr); }

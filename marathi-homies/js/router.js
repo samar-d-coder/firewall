@@ -11,6 +11,7 @@
   var page = document.getElementById("viewArchive");
   var nav = document.getElementById("topnav");
   var progress = document.getElementById("scrollProgress");
+  var scrollKart = document.getElementById("scrollKart");
   var wipe = document.getElementById("wipe");
   var wipeBlack = wipe.querySelector(".wipe-black");
   var wipeRed = wipe.querySelector(".wipe-red");
@@ -109,8 +110,14 @@
     var max = document.documentElement.scrollHeight - window.innerHeight;
     var ratio = max > 0 ? Math.min(1, window.scrollY / max) : 0;
     progress.style.transform = "scaleX(" + ratio + ")";
+    if (scrollKart && !reduced) {
+      var kw = scrollKart.offsetWidth || 110;
+      var maxX = Math.max(0, window.innerWidth - kw - 34);
+      scrollKart.style.transform = "translate3d(" + (10 + ratio * maxX) + "px, 0, 0)";
+    }
   }
   window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll, { passive: true });
 
   /* ---------- public show() ---------- */
   function show(view, opts) {
