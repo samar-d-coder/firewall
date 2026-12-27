@@ -57,7 +57,8 @@ window.MH_MEMBERS = [
 
   { id: "ayush",         name: "Ayush",           month: "november",  day: 1,    kartColor: "#bf9450", profileImage: "/assets/members/ayush/profile.jpg",         kartImage: "/assets/karts/ayush.png",         gallery: [], description: "" },
   { id: "abhishek",      name: "Abhishek",        month: "november",  day: 2,    kartColor: "#3d9970", profileImage: "/assets/members/abhishek/profile.jpg",      kartImage: "/assets/karts/abhishek.png",      gallery: [], description: "" },
-  { id: "sahas-rick",    name: "Sahas & Rick",    month: "november",  day: 27,   kartColor: "#d94f70", profileImage: "/assets/members/sahas-rick/profile.jpg",    kartImage: "/assets/karts/sahas-rick.png",    gallery: [], description: "" }
+  { id: "sahas",         name: "Sahas",         month: "november",  day: 27,   kartColor: "#d94f70", profileImage: "/assets/members/sahas/profile.jpg",         kartImage: "/assets/karts/sahas.png",         gallery: [], description: "" },
+  { id: "rick",          name: "Rick",          month: "november",  day: 27,   kartColor: "#7a5fb0", profileImage: "/assets/members/rick/profile.jpg",          kartImage: "/assets/karts/rick.png",          gallery: [], description: "" }
 ];
 
 /* Derived helpers — no member data is duplicated anywhere else. */

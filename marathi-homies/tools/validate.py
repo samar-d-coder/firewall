@@ -21,7 +21,7 @@ EXPECTED = {
     "Tejal": ("august", 16),
     "Gargi": ("september", 22),
     "Akshay": ("october", 2), "Soham": ("october", 29), "Vaishnavi": ("october", 29), "Anagha": ("october", 31),
-    "Ayush": ("november", 1), "Abhishek": ("november", 2), "Sahas & Rick": ("november", 27),
+    "Ayush": ("november", 1), "Abhishek": ("november", 2), "Sahas": ("november", 27), "Rick": ("november", 27),
 }
 
 text = open(DATA, encoding="utf-8").read()
