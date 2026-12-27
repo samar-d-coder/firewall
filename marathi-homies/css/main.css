@@ -428,7 +428,7 @@ a { color: inherit; text-decoration: none; }
   border: 1px solid color-mix(in srgb, var(--m-accent) 55%, transparent); color: var(--m-accent);
   padding: 10px 16px; white-space: nowrap;
 }
-.season-tiles { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; margin-top: 42px; }
+.season-tiles { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin-top: 42px; }
 .date-tile {
   text-align: left; background: rgba(10,11,13,.72); border: 1px solid color-mix(in srgb, var(--m-accent) 38%, transparent);
   border-top: 4px solid var(--m-accent); border-radius: 14px; padding: 20px 20px 18px; position: relative;
@@ -922,10 +922,25 @@ body:has(#viewArchive:not([hidden])) .grain { opacity: .045; }
 }
 .dt-day { font-family: var(--baloo); font-weight: 800; font-size: 54px; color: color-mix(in srgb, var(--m-accent) 60%, #0d4f96); }
 .dt-day small { font-family: var(--baloo); font-weight: 800; color: color-mix(in srgb, var(--m-accent) 55%, #0d4f96); }
-.dt-name { font-family: var(--baloo); font-weight: 800; font-size: 19px; letter-spacing: .01em; color: #0d3a6e; }
+.dt-name { font-family: var(--baloo); font-weight: 800; font-size: 23px; letter-spacing: .01em; color: #0d3a6e; }
 .dt-meta { font-family: var(--baloo); font-weight: 700; font-size: 11px; letter-spacing: .1em; color: #6393c2; }
 .dt-open { font-family: var(--baloo); font-weight: 800; font-size: 12px; letter-spacing: .06em; color: color-mix(in srgb, var(--m-accent) 62%, #0d5cb6); }
 .date-tile.no-date .dt-day { color: #8fb2d4; }
+/* calendar photo tiles: fewer, bigger cards (two per row, photo banner + day chip) */
+.date-tile { padding: 0; overflow: hidden; }
+.dt-photo { display: block; position: relative; height: 190px; overflow: hidden; background: #0d5cb6; }
+.dt-photo img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: center 22%; transition: transform .45s cubic-bezier(.3, 1.2, .5, 1); }
+.date-tile:hover .dt-photo img { transform: scale(1.05); }
+.dt-daychip { position: absolute; left: 14px; bottom: 12px; font-family: var(--baloo); font-weight: 800; font-size: 30px; line-height: 1; color: #6e3c00; background: linear-gradient(180deg, #ffd94d, #ffa200); border: 2px solid #b96a00; border-radius: 12px; padding: 7px 13px 4px; box-shadow: 0 3px 0 #b96a00; }
+.dt-daychip small { font-size: 14px; margin-left: 4px; letter-spacing: .08em; color: #8a5200; }
+.date-tile.no-date .dt-daychip { background: linear-gradient(180deg, #d7e6f5, #a9c6e4); border-color: #6393c2; color: #41648c; box-shadow: 0 3px 0 #6393c2; }
+.dt-body { display: block; padding: 16px 22px 20px; }
+.dt-meta { font-size: 12px; }
+.dt-open { font-size: 13px; }
+@media (max-width: 760px) {
+  .season-tiles { grid-template-columns: 1fr; }
+  .dt-photo { height: 175px; }
+}
 .empty-stamp {
   font-family: var(--baloo); font-weight: 800; font-size: 17px; letter-spacing: .08em;
   background: linear-gradient(180deg, #ffd94d, #ffa200); color: #6e3c00;
@@ -1383,6 +1398,31 @@ body:has(#viewHome:not([hidden])) .grain { opacity: .03; }
 }
 @media (max-width: 700px) {
   .hero-photo { width: min(94vw, calc((100svh - 430px) * 3 / 4)); }
+}
+
+/* ---------- WELCOME MUSIC POPUP + TOGGLE ---------- */
+.music-popup { position: fixed; inset: 0; z-index: 3000; display: grid; place-items: center; padding: 20px; background: rgba(5, 35, 85, .55); }
+.music-popup[hidden] { display: none; }
+.music-card { width: 100%; max-width: 460px; text-align: center; color: #fff; background: linear-gradient(180deg, #2b84e8, #1469cf); border: 4px solid #8fd0ff; border-radius: 26px; box-shadow: 0 10px 0 #0a4a96, 0 24px 60px rgba(3, 25, 60, .55); padding: 34px 40px 28px; animation: musicPop .45s cubic-bezier(.3, 1.4, .5, 1); }
+@keyframes musicPop { from { transform: scale(.7); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.music-popup.is-leaving { animation: musicFade .3s ease-out forwards; }
+.music-popup.is-leaving .music-card { animation: musicLeave .3s ease-in forwards; }
+@keyframes musicLeave { to { transform: scale(.75) rotate(-2deg); opacity: 0; } }
+@keyframes musicFade { to { opacity: 0; } }
+.music-kicker { font-family: var(--baloo); font-weight: 800; font-size: 13px; letter-spacing: .22em; color: #ffd94d; margin: 0 0 8px; text-shadow: 0 2px 0 rgba(10, 74, 150, .6); }
+.music-title { font-family: var(--baloo); font-weight: 800; font-size: clamp(30px, 6vw, 42px); line-height: 1.02; margin: 0; color: #fff; text-shadow: 2px 0 0 #0d5cb6, -2px 0 0 #0d5cb6, 0 2px 0 #0d5cb6, 0 -2px 0 #0d5cb6, 0 5px 0 #0a4a96; }
+.music-note { display: block; width: 44px; height: 44px; margin: 16px auto 2px; color: #ffd94d; filter: drop-shadow(0 3px 0 rgba(10, 74, 150, .55)); }
+.music-copy { font-family: var(--baloo); font-weight: 700; font-size: 17px; line-height: 1.45; color: #eaf6ff; margin: 6px 0 20px; }
+.music-start-btn { font-family: var(--baloo); font-weight: 800; font-size: 20px; letter-spacing: .04em; color: #6e3c00; background: linear-gradient(180deg, #ffd94d, #ffa200); border: 3px solid #b96a00; border-radius: 999px; padding: 14px 36px 11px; box-shadow: inset 0 2px 0 rgba(255, 255, 255, .55), 0 6px 0 #b96a00; cursor: pointer; transition: transform .15s ease, box-shadow .15s ease; }
+.music-start-btn:hover { transform: translateY(-2px) scale(1.03); }
+.music-start-btn:active { transform: translateY(3px); box-shadow: inset 0 2px 0 rgba(255, 255, 255, .55), 0 2px 0 #b96a00; }
+.music-fine { font-family: var(--baloo); font-weight: 600; font-size: 12.5px; line-height: 1.5; color: #bfe0ff; margin: 16px 0 0; }
+.music-toggle { position: fixed; right: 16px; bottom: 16px; z-index: 150; font-family: var(--baloo); font-weight: 800; font-size: 13px; letter-spacing: .05em; color: #fff; background: linear-gradient(180deg, #2b84e8, #1469cf); border: 3px solid #8fd0ff; border-radius: 999px; padding: 9px 18px 7px; box-shadow: 0 4px 0 #0a4a96; cursor: pointer; transition: transform .15s ease, box-shadow .15s ease, opacity .2s ease; }
+.music-toggle:hover { transform: translateY(-1px); }
+.music-toggle:active { transform: translateY(2px); box-shadow: 0 2px 0 #0a4a96; }
+.music-toggle.is-off { opacity: .7; }
+@media (prefers-reduced-motion: reduce) {
+  .music-card, .music-popup.is-leaving, .music-popup.is-leaving .music-card { animation: none; }
 }
 
 /* ---------- RESPONSIVE ---------- */

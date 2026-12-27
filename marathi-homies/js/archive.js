@@ -41,10 +41,12 @@
     var dayLabel = m.day != null ? pad(m.day) : "––";
     var sub = m.day != null ? mo.name.toUpperCase() + " " + mo.num : "DATE NOT ON RECORD";
     return '<button type="button" class="date-tile' + (m.day == null ? " no-date" : "") + '" data-id="' + m.id + '">' +
-      '<span class="dt-day">' + dayLabel + "<small>" + mo.num + "</small></span>" +
+      '<span class="dt-photo"><img src="' + m.profileImage + '" alt="Photo of ' + m.name + '" loading="lazy">' +
+      '<span class="dt-daychip">' + dayLabel + "<small>" + mo.num + "</small></span></span>" +
+      '<span class="dt-body">' +
       '<span class="dt-name">' + m.name + "</span>" +
       '<span class="dt-meta">' + MH.code(m) + " // " + sub + "</span>" +
-      '<span class="dt-open">OPEN FILE →</span></button>';
+      '<span class="dt-open">OPEN FILE →</span></span></button>';
   }
 
   var SEASON_BG = { january: "winter", february: "spring", march: "spring", april: "summer",

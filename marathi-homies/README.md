@@ -19,7 +19,7 @@ e.g. `/assets/...`, `/js/...`), so serve from inside this folder.
 | View | Hash | What |
 | --- | --- | --- |
 | Home — Earth Smash | `/` | Smash Karts menu screen: animated GIF of two cartoon Earths smashing into each other over the blue checker-tile sky, logo-style title and a giant yellow **PLAY** button — pressing it launches a kart across the screen into a starburst and a chequered-flag wipe into the archive. |
-| Birthday Archive | `/#archive` | “WE / THE HOMIES” gang photo presented as the big screen of a racing stadium (stadium panorama backdrop, title tucked in the corner clear of faces; phones get the portrait version at exact 3:4 so no face crops), a scroll-progress kart racing along the bottom road as you scroll, the lanyard rail (all 24 members as flipping ID badges), then the Seasonal Birthday Calendar — each month now backed by its own seasonal kart-track artwork plus per-season particles. The background song (`assets/audio/song.mp3`) loops site-wide: it starts as soon as the site opens where the browser allows autoplay, otherwise on your first tap/click/keypress (`js/song.js`). |
+| Birthday Archive | `/#archive` | “WE / THE HOMIES” gang photo presented as the big screen of a racing stadium (stadium panorama backdrop, title tucked in the corner clear of faces; phones get the portrait version at exact 3:4 so no face crops), a scroll-progress kart racing along the bottom road as you scroll, the lanyard rail (all 25 members as flipping ID badges), then the Seasonal Birthday Calendar — big photo cards (two per row) for the selected month's birthdays, each month backed by its own seasonal kart-track artwork plus per-season particles. The background song (`assets/audio/song.mp3`) loops site-wide: a welcome popup on the home screen starts it with one tap (browsers require a gesture before sound), and the MUSIC pill at the bottom-right pauses/resumes it any time (`js/song.js`). |
 
 Navigation is the blue top bar (HOME / BIRTHDAY ARCHIVE) with smooth scrolling between chapters (rail → calendar), a scroll progress bar, and cards that pop in as you scroll (ScrollTrigger). The whole site (home included) is themed on smashkarts.io's own menu UI: Baloo 2 type, the bright-blue checker-tile background (#1b70f0), light-blue bordered panels, glossy yellow PLAY buttons and blue pill buttons, white outlined headings. All art is original placeholder art generated for this project (no game assets/logos); regenerate the home GIF with `python3 tools/make_earth_gif.py` (needs Pillow) or drop in your own `earth-smash.gif`.
 
@@ -29,12 +29,12 @@ Navigation is the blue top bar (HOME / BIRTHDAY ARCHIVE) with smooth scrolling b
 No component hardcodes a name, date, photo or description.
 
 - `day: null` = date not provided. Never invent a date — the UI shows `DATE NOT ON RECORD`.
-- Combined entries (`Yuvraj & Uma`, `Sahas & Rick`) are single records, by design. (Akshay now stands alone, birthday 2 October.)
+- Combined entry: `Yuvraj & Uma` is a single record, by design. (Akshay stands alone, birthday 2 October; Sahas and Rick have separate cards — both 27 November.)
 - Default calendar month = the month of the next upcoming birthday.
 
 ## Replacing photos — no code edits
 
-Real photos are now placed for 16 members (plus Rick's gallery photo). Two uploads
+Real photos are now placed for 17 members (Sahas and Rick each have their own card and photo). Two uploads
 (`paras.png`, `sai.png` on `main`) matched no member and are held back unplaced —
 say who they are and they'll drop straight into their slots.
 
