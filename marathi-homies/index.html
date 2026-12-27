@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MARATHI HOMIES — Classified Birthday Archive</title>
+<meta name="description" content="A cinematic classified archive of the Marathi Homies — codenames board, seasonal birthday calendar and SK Moments kart roster.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230c0d0e'/%3E%3Ctext x='32' y='44' font-family='monospace' font-size='34' font-weight='bold' fill='%23c1272d' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="preload" as="image" href="/assets/backgrounds/incursion-bg.jpg">
+<link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+
+<!-- film grain over everything -->
+<div class="grain" aria-hidden="true"></div>
+<!-- view transition wipe -->
+<div class="wipe" id="wipe" aria-hidden="true"><span class="wipe-black"></span><span class="wipe-red"></span><span class="wipe-label"></span></div>
+
+<!-- ============ TOP NAVIGATION (hidden on landing) ============ -->
+<header class="topnav" id="topnav">
+  <a class="topnav-brand" href="#" data-nav="home" aria-label="Marathi Homies home">
+    <span class="topnav-mark">M/H</span>
+    <span class="topnav-word">MARATHI&nbsp;HOMIES</span>
+  </a>
+  <nav class="topnav-links" aria-label="Primary">
+    <a href="#" data-nav="home">HOME</a>
+    <a href="#" data-nav="archive" class="is-active">BIRTHDAY ARCHIVE</a>
+    <a href="#" data-nav="sk">SK&nbsp;MOMENTS</a>
+  </nav>
+  <div class="topnav-meta">CLASSIFIED&nbsp;//&nbsp;<span id="navCount">25</span>&nbsp;FILES</div>
+</header>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+<!-- ============ LANDING / INCURSION ============ -->
+<section class="landing" id="viewHome" aria-label="Marathi Homies landing">
+  <div class="landing-media" id="landingMedia">
+    <img class="landing-img" src="/assets/backgrounds/incursion-bg.jpg" alt="Abandoned city beneath a hovering alien mothership" fetchpriority="high">
+    <!-- To use your own video: drop incursion-bg.mp4 into assets/backgrounds/ — it takes over automatically. -->
+    <video class="landing-video" id="landingVideo" muted loop playsinline autoplay preload="metadata"
+           poster="/assets/backgrounds/incursion-bg.jpg">
+      <source src="/assets/backgrounds/incursion-bg.mp4" type="video/mp4">
+    </video>
+    <canvas class="landing-canvas" id="landingCanvas" aria-hidden="true"></canvas>
+    <div class="landing-shade" aria-hidden="true"></div>
+  </div>
+
+  <div class="landing-meta meta-tl">CLASSIFIED ARCHIVE</div>
+  <div class="landing-meta meta-tr">EST. UNKNOWN</div>
+  <div class="landing-meta meta-bl">INCIDENT: INCURSION</div>
+  <div class="landing-meta meta-br"><span class="blink-dot"></span>ACCESS RESTRICTED</div>
+  <div class="landing-coords" aria-hidden="true">18.52°N&nbsp;&nbsp;73.85°E&nbsp;&nbsp;//&nbsp;&nbsp;SIGNAL&nbsp;LOCKED</div>
+
+  <div class="landing-center">
+    <p class="landing-kicker">A private universe of friendship, birthdays &amp; memory</p>
+    <h1 class="landing-title" id="landingTitle" aria-label="Marathi Homies">
+      <span class="title-line" data-text="MARATHI">MARATHI</span>
+      <span class="title-line title-line--offset" data-text="HOMIES">HOMIES</span>
+    </h1>
+    <p class="landing-sub">25 of your favourite people, recovered from the ruins. One long scroll — every birthday on record.</p>
+    <button class="enter-btn" id="enterBtn" type="button">
+      <span class="enter-corner tl"></span><span class="enter-corner tr"></span>
+      <span class="enter-corner bl"></span><span class="enter-corner br"></span>
+      <span class="enter-label">ENTER THE ARCHIVE</span>
+      <span class="enter-arrow" aria-hidden="true">→</span>
+    </button>
+    <p class="landing-footnote" id="landingFootnote">SOUND OFF&nbsp;&nbsp;·&nbsp;&nbsp;LIGHTS LOW&nbsp;&nbsp;·&nbsp;&nbsp;BOARD AHEAD</p>
+  </div>
+
+  <div class="landing-ticker" aria-hidden="true">
+    <div class="ticker-track" id="landingTicker"></div>
+  </div>
+</section>
+
+<!-- ============ BIRTHDAY ARCHIVE ============ -->
+<main class="view view-archive" id="viewArchive" hidden>
+
+  <div class="archive-hero">
+    <img src="/assets/backgrounds/archive-bg.jpg" alt="" loading="lazy">
+    <div class="archive-hero-shade"></div>
+    <div class="wrap archive-hero-inner" data-pop>
+      <p class="eyebrow">FILE 01 // THE LINE-UP</p>
+      <h2 class="archive-title">THE HOMIE<br><span>RAIL</span></h2>
+      <p class="archive-lede">You made it past the mothership. Every homie hangs here on their own badge — swipe along the rail, pull one down, flip it over. Birthdays on the front, the good stuff goes on the back.</p>
+      <nav class="subnav" aria-label="Archive sections">
+        <a href="#lanyardSection">THE LINE-UP ↓</a>
+        <a href="#calendarSection">SEASONAL CALENDAR ↓</a>
+        <a href="#" data-nav="sk">SK MOMENTS →</a>
+      </nav>
+    </div>
+  </div>
+
+  <section class="lanyard-section" id="lanyardSection">
+    <div class="wrap">
+      <div class="lanyard-head" data-pop>
+        <p class="eyebrow">THE LINE-UP // 25 BADGES ON ONE RAIL</p>
+        <h3 class="lanyard-heading">BRUSH THE RAIL.<br><span>PULL A BADGE.</span></h3>
+        <p class="lanyard-lede">Drag sideways to travel the rail, pull a badge down to feel the reel, click to flip it over. Everyone's birthday is printed on the front — the back is waiting for stories.</p>
+      </div>
+
+      <div class="lanyard-stage" id="lanyardStage" data-pop role="group" aria-roledescription="lanyard rail" aria-label="Marathi Homies badge rail">
+        <div class="lb-rail" id="lbRail" aria-hidden="true">
+          <div class="lb-rail-bar"></div>
+          <div class="lb-rail-cap lb-cap-l"></div>
+          <div class="lb-rail-cap lb-cap-r"></div>
+        </div>
+        <div class="lb-fade lb-fade-l" aria-hidden="true"></div>
+        <div class="lb-fade lb-fade-r" aria-hidden="true"></div>
+      </div>
+
+      <div class="lb-dots" id="lbDots" role="group" aria-label="Show member"></div>
+
+      <div class="lb-caption" id="lbCaption" aria-live="polite">
+        <p class="lb-cap1" id="lbCap1">The whole gang, hanging in a row.</p>
+        <p class="lb-cap2" id="lbCap2">Brush along the rail to meet someone, pull a badge down, click to flip it.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- seasonal calendar -->
+  <section class="calendar-section" id="calendarSection">
+    <div class="wrap">
+      <p class="eyebrow">FILE 02 // TWELVE SEASONS</p>
+      <h3 class="calendar-heading" data-pop>THE SEASONAL<br>CALENDAR</h3>
+      <p class="calendar-lede">No boring 365-day grid. Only the dates that matter — each month drawn in its own weather, its own light. Pick a month, tap a date, open their file.</p>
+      <div class="month-tabs" id="monthTabs" role="tablist" aria-label="Birthday months"></div>
+
+      <div class="season-panel" id="seasonPanel" data-pop>
+        <canvas class="season-canvas" id="seasonCanvas" aria-hidden="true"></canvas>
+        <div class="season-ghost" id="seasonGhost" aria-hidden="true">02</div>
+        <div class="season-head">
+          <div>
+            <p class="season-kicker" id="seasonKicker">SEASON 02 — DEEP HEART</p>
+            <h4 class="season-name" id="seasonName">FEBRUARY</h4>
+            <p class="season-note" id="seasonNote"></p>
+          </div>
+          <div class="season-count" id="seasonCount"></div>
+        </div>
+        <div class="season-tiles" id="seasonTiles"></div>
+        <div class="season-empty" id="seasonEmpty" hidden>
+          <p class="empty-stamp">EMPTY ARCHIVE</p>
+          <p id="seasonEmptyText">No birthdays on record this month. The drawer is empty — for now.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<!-- ============ SK MOMENTS — scroll section ============ -->
+  <footer class="site-footer">
+    <span>MARATHI HOMIES — CLASSIFIED BIRTHDAY ARCHIVE</span>
+    <span>EST. UNKNOWN // INCIDENT: INCURSION</span>
+    <span>PHOTOS LIVE IN <code>assets/members/&lt;id&gt;/profile.jpg</code></span>
+  </footer>
+</main>
+
+
+
+<main class="view view-sk" id="viewSk" hidden>
+<section class="view-sk" id="skSection"><div class="sk-hero">
+    <img src="/assets/backgrounds/kart-bg.jpg" alt="" loading="lazy">
+    <div class="sk-hero-shade"></div>
+    <div class="wrap sk-hero-inner" data-pop>
+      <p class="sk-eyebrow">FILE 03 // ON THE GRID</p>
+      <h2 class="sk-title">SK<br>MOMENTS</h2>
+      <p class="sk-lede">The part where everyone suddenly cares about winning. Every homie gets a kart — pick your driver, peek at their photo, and start filling their gallery with memories worth keeping.</p>
+      <div class="sk-marquee" aria-hidden="true"><div class="sk-marquee-track" id="skMarquee"></div></div>
+    </div>
+    <div class="checker-strip" aria-hidden="true"></div>
+  </div>
+
+  <section class="wrap trk-section">
+    <div class="trk-layout">
+      <div class="trk-left">
+        <div class="trk-map-wrap" id="trkMap" data-pop>
+          <svg class="trk-svg" viewBox="0 0 1000 620" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+            <defs>
+              <pattern id="checker" width="18" height="18" patternUnits="userSpaceOnUse">
+                <rect width="18" height="18" fill="#101114"/>
+                <rect width="9" height="9" fill="#ece4d0"/><rect x="9" y="9" width="9" height="9" fill="#ece4d0"/>
+              </pattern>
+            </defs>
+            <ellipse cx="475" cy="335" rx="150" ry="62" fill="#142434"/>
+            <ellipse cx="450" cy="322" rx="92" ry="34" fill="#1a3049"/>
+            <g fill="#1e3320" stroke="#2e4a2c" stroke-width="2">
+              <circle cx="330" cy="380" r="15"/><circle cx="368" cy="402" r="11"/><circle cx="610" cy="250" r="14"/>
+              <circle cx="650" cy="282" r="10"/><circle cx="300" cy="250" r="12"/><circle cx="560" cy="420" r="13"/>
+              <circle cx="520" cy="200" r="10"/><circle cx="720" cy="330" r="12"/>
+            </g>
+            <g>
+              <rect x="78" y="108" width="168" height="44" rx="6" fill="#232833" stroke="#3a4256"/>
+              <rect x="66" y="92" width="192" height="16" rx="5" fill="#2e3547"/>
+              <rect x="92" y="120" width="140" height="9" fill="#c1272d"/>
+              <rect x="92" y="134" width="140" height="9" fill="#ece4d0"/>
+            </g>
+            <g fill="none" stroke="#c1272d" stroke-width="5">
+              <circle cx="128" cy="306" r="8"/><circle cx="838" cy="196" r="8"/>
+              <circle cx="762" cy="452" r="8"/><circle cx="318" cy="136" r="8"/>
+            </g>
+            <path d="M170 470 C90 470 60 390 130 340 C190 295 250 330 300 285 C350 240 320 160 400 130 C480 100 560 150 640 120 C730 88 820 140 830 220 C840 300 760 330 720 390 C680 450 740 520 640 540 C540 560 470 500 380 520 C300 538 260 470 170 470 Z"
+                  fill="none" stroke="#b3202c" stroke-width="64" stroke-linejoin="round" stroke-dasharray="24 24"/>
+            <path d="M170 470 C90 470 60 390 130 340 C190 295 250 330 300 285 C350 240 320 160 400 130 C480 100 560 150 640 120 C730 88 820 140 830 220 C840 300 760 330 720 390 C680 450 740 520 640 540 C540 560 470 500 380 520 C300 538 260 470 170 470 Z"
+                  fill="none" stroke="#262a31" stroke-width="54" stroke-linejoin="round"/>
+            <path d="M170 470 C90 470 60 390 130 340 C190 295 250 330 300 285 C350 240 320 160 400 130 C480 100 560 150 640 120 C730 88 820 140 830 220 C840 300 760 330 720 390 C680 450 740 520 640 540 C540 560 470 500 380 520 C300 538 260 470 170 470 Z"
+                  fill="none" stroke="#ece4d0" stroke-width="3" stroke-dasharray="16 20" opacity=".45"/>
+            <g transform="translate(398 500) rotate(-5)">
+              <rect width="76" height="38" fill="url(#checker)" stroke="#ece4d0" stroke-width="2"/>
+            </g>
+          </svg>
+        </div>
+        <div class="trk-chips" id="trkChips" role="group" aria-label="Driver list"></div>
+        <p class="trk-hint">Tap a kart on the track (or a name in the list) — their file opens right here.</p>
+      </div>
+
+      <aside class="trk-panel" id="trkPanel" data-pop aria-live="polite">
+        <div class="checker-strip modal-checker" aria-hidden="true"></div>
+        <div class="trk-photo-wrap">
+          <img id="trkPhoto" alt="">
+          <span class="trk-driver-number" id="trkNum"></span>
+        </div>
+        <div class="trk-info">
+          <p class="sk-eyebrow sm" id="trkEyebrow">DRIVER —</p>
+          <h3 class="trk-name" id="trkName"></h3>
+          <p class="trk-date" id="trkDate"></p>
+          <img class="trk-kart-big" id="trkKartImg" alt="">
+          <div class="trk-actions">
+            <button type="button" class="sk-solid-btn" id="trkPrev">← PREV</button>
+            <button type="button" class="sk-solid-btn" id="trkOpenBtn">FULL FILE →</button>
+            <button type="button" class="sk-solid-btn" id="trkNext">NEXT →</button>
+          </div>
+          <button type="button" class="trk-badge-btn" id="trkBadgeBtn">SEE THEIR BADGE ON THE RAIL ↓</button>
+          <p class="trk-gallery-note" id="trkGalleryNote"></p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</section>
+  <footer class="site-footer sk-footer">
+    <span>SK MOMENTS — MARATHI HOMIES RACING DIVISION</span>
+    <span>NO LICENSE REQUIRED. FRIENDSHIP MANDATORY.</span>
+    <span>KARTS LIVE IN <code>assets/karts/&lt;id&gt;.png</code></span>
+  </footer>
+</main>
+
+<!-- ============ MEMBER MODAL (archive / calendar) ============ -->
+<div class="modal" id="memberModal" hidden role="dialog" aria-modal="true" aria-labelledby="memberModalName">
+  <div class="modal-backdrop" data-close></div>
+  <article class="modal-card member-card-panel">
+    <button type="button" class="modal-close" data-close aria-label="Close member file">×</button>
+    <div class="member-photo-wrap">
+      <img id="memberModalPhoto" alt="">
+      <span class="member-photo-code" id="memberModalCode"></span>
+    </div>
+    <div class="member-info">
+      <p class="eyebrow" id="memberModalEyebrow">FILE —</p>
+      <h3 class="member-modal-name" id="memberModalName"></h3>
+      <p class="member-modal-date" id="memberModalDate"></p>
+      <p class="member-modal-season" id="memberModalSeason"></p>
+      <p class="member-modal-desc" id="memberModalDesc"></p>
+      <div class="member-modal-actions">
+        <button type="button" class="solid-btn" id="memberModalBoardBtn">FIND ON THE RAIL</button>
+        <button type="button" class="ghost-btn" id="memberModalSkBtn">OPEN SK FILE →</button>
+      </div>
+      <p class="member-modal-note">Photograph: <code id="memberModalPhotoPath"></code></p>
+    </div>
+  </article>
+</div>
+
+<!-- ============ SK DRIVER MODAL ============ -->
+<div class="modal" id="skModal" hidden role="dialog" aria-modal="true" aria-labelledby="skModalName">
+  <div class="modal-backdrop" data-close></div>
+  <article class="modal-card sk-card-panel" id="skCardPanel">
+    <div class="checker-strip modal-checker" aria-hidden="true"></div>
+    <button type="button" class="modal-close" data-close aria-label="Close driver file">×</button>
+    <div class="sk-modal-grid">
+      <div class="sk-photo-wrap">
+        <img id="skModalPhoto" alt="">
+        <span class="sk-driver-number" id="skModalNumber"></span>
+      </div>
+      <div class="sk-info">
+        <p class="sk-eyebrow sm" id="skModalEyebrow">DRIVER —</p>
+        <h3 class="sk-modal-name" id="skModalName"></h3>
+        <p class="sk-modal-date" id="skModalDate"></p>
+        <p class="sk-modal-desc" id="skModalDesc"></p>
+        <img class="sk-modal-kart" id="skModalKart" alt="">
+        <div class="sk-modal-actions">
+          <button type="button" class="sk-solid-btn" id="skModalPrev">← PREV DRIVER</button>
+          <button type="button" class="sk-solid-btn" id="skModalNext">NEXT DRIVER →</button>
+        </div>
+      </div>
+    </div>
+    <div class="sk-gallery">
+      <p class="sk-gallery-title">MEMORY GALLERY <span id="skGalleryCount"></span></p>
+      <div class="sk-gallery-grid" id="skGalleryGrid"></div>
+      <p class="sk-gallery-hint" id="skGalleryHint"></p>
+    </div>
+  </article>
+</div>
+
+<script src="/js/gsap.min.js"></script>
+<script src="/js/ScrollTrigger.min.js"></script>
+<script src="/js/members-data.js"></script>
+<script src="/js/particles.js"></script>
+<script src="/js/landing.js"></script>
+<script src="/js/archive.js"></script>
+<script src="/js/lanyard.js"></script>
+<script src="/js/sk.js"></script>
+<script src="/js/router.js"></script>
+</body>
+</html>
