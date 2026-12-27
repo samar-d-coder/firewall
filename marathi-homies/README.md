@@ -18,10 +18,10 @@ e.g. `/assets/...`, `/js/...`), so serve from inside this folder.
 
 | View | Hash | What |
 | --- | --- | --- |
-| Home — Particle Title | `/` | Smash Karts menu screen: the MARATHI HOMIES name in thousands of drifting, shimmering particles over the blue checker-tile sky (brush them with your pointer — they scatter and regather). Below, seven named karts face off — flagged nunu + edgevelocity on the left; honourpills, arthurus, jimmy, yash and rabbitholdscarrotright on the right — revving and lunging at each other in bursts of comic smoke, slow and unhurried, every kart on its own beat, flags waving in the scroll-kart style. Then a giant yellow **PLAY** button: press it and the karts smash together, the MARATHI HOMIES particles burst out across the whole screen, and a chequered-flag wipe carries you into the WE page under falling snow. |
+| Home — Earth Smash | `/` | Smash Karts menu screen: the looping two-Earths-smashing GIF over the blue checker-tile sky, the MARATHI HOMIES name as a big skewed Smash-Karts-style logo (white line over a gold-orange gradient line, hard blue shadows). Then a giant yellow **PLAY** button: pressing it pops the logo away, launches a kart across the screen into a starburst, and a chequered-flag wipe carries you into the WE page. |
 | Birthday Archive | `/#archive` | “WE / THE HOMIES” gang photo presented as the big screen of a racing stadium (stadium panorama backdrop, title tucked in the corner clear of faces; phones get the portrait version at exact 3:4 so no face crops; snow falls over the stadium, a lightning strip crackles along the hero's bottom edge and down the side toward the calendar, and the section boxes below are wrapped like gift boxes with gold frames and bows), a scroll-progress kart racing along the bottom road as you scroll, the lanyard rail (all 25 members as flipping ID badges), then the Seasonal Birthday Calendar — big photo cards (two per row) for the selected month's birthdays, each month backed by its own seasonal kart-track artwork plus per-season particles. The background song (`assets/audio/song.mp3`) loops site-wide: a welcome popup on the home screen starts it with one tap (browsers require a gesture before sound), and the MUSIC pill at the bottom-right pauses/resumes it any time (`js/song.js`). |
 
-Navigation is the blue top bar (HOME / BIRTHDAY ARCHIVE) with smooth scrolling between chapters (rail → calendar), a scroll progress bar, and cards that pop in as you scroll (ScrollTrigger). The whole site (home included) is themed on smashkarts.io's own menu UI: Baloo 2 type, the bright-blue checker-tile background (#1b70f0), light-blue bordered panels, glossy yellow PLAY buttons and blue pill buttons, white outlined headings. All art is original placeholder art generated for this project (no game assets/logos); the home title is a dependency-free canvas effect (`js/particle-title.js`).
+Navigation is the blue top bar (HOME / BIRTHDAY ARCHIVE) with smooth scrolling between chapters (rail → calendar), a scroll progress bar, and cards that pop in as you scroll (ScrollTrigger). The whole site (home included) is themed on smashkarts.io's own menu UI: Baloo 2 type, the bright-blue checker-tile background (#1b70f0), light-blue bordered panels, glossy yellow PLAY buttons and blue pill buttons, white outlined headings. All art is original placeholder art generated for this project (no game assets/logos); regenerate the home GIF with `python3 tools/make_earth_gif.py` (needs Pillow) or drop in your own `earth-smash.gif`.
 
 ## THE rule: one data file
 
@@ -47,7 +47,7 @@ assets/members/<id>/gallery/*.jpg      ← memory photos; then list the filename
                                           `gallery: []` array in js/members-data.js
 ```
 
-Backgrounds (`assets/backgrounds/`): `stadium-hero.jpg` behind the WE big screen,
+Backgrounds (`assets/backgrounds/`): `earth-smash.gif` (+ static `earth-smash-poster.jpg` for reduced-motion) for the landing, `stadium-hero.jpg` behind the WE big screen,
 `archive-bg.jpg` for the board hero, `kart-bg.jpg` is kept in the folder but no longer used (the post-home UI is flat menu-blue like smashkarts.io).
 
 ## Regenerating the placeholders
@@ -72,9 +72,7 @@ marathi-homies/
     gsap.min.js + ScrollTrigger.min.js · vendored GSAP
     particles.js        · seasonal canvas particles (snow/rain/embers/leaves/petals/dust)
     hero-snow.js        · snowfall over the WE hero
-    particle-title.js   · MARATHI HOMIES name as drifting canvas particles (home screen)
-    home-karts.js       · seven named SVG karts that rev, lunge and smash (home screen)
-    landing.js          · particle-title intro fade, parallax, PLAY kart-launch transition
+    landing.js          · logo char intro, dust, parallax, PLAY kart-launch transition
     archive.js          · seasonal calendar, member modal
     lanyard.js          · badge rail (spring physics, swipe/pull/flip, dots, autoplay)
     router.js           · landing ↔ scroll-page switching, chapter nav, scroll pops/parallax, hash routing
@@ -90,7 +88,7 @@ marathi-homies/
 
 ## Design notes
 
-- Home: Smash Karts menu screen — the MARATHI HOMIES name as thousands of shimmering white/gold/sky particles over checker-tile blue (they gather in on load, stream and drift, and scatter under the pointer), giant yellow PLAY button, a seven-kart clash scene below (idle exhaust puffs → rev shake → lunge → starburst + comic smoke) and ticker band; PLAY pops the particle title away, launches a kart across the screen into a starburst, and chequered-flag-wipes into the archive.
+- Home: Smash Karts menu screen — looping two-Earths-smashing GIF over checker-tile blue, MARATHI HOMIES as a big skewed logo (white over gold-orange gradient, white/blue outlines, hard drop shadows), giant yellow PLAY button and ticker band; PLAY pops the logo chars away, launches a kart across the screen into a starburst, and chequered-flag-wipes into the archive.
 - Scroll kart: a little kart (assets/karts/scroll-kart.png) fixed to a dashed road along the bottom of the archive page, driving left→right in proportion to overall scroll progress, flying a little "nunu" flag and puffing comic-book smoke (PUFF! / BOOM! / KABOOSH!) behind it.
 - Board: Codenames flip cards, month accent colour per card, chalk-ghost month numeral, CLASSIFIED stamp.
 - Calendar: each month recolours the whole panel (accent/deep/glow) and changes the weather particles;
