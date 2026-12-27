@@ -1331,6 +1331,18 @@ body:has(#viewHome:not([hidden])) .grain { opacity: .03; }
   .hero-photo { width: min(94vw, calc((100svh - 320px) * 16 / 9)); }
 }
 
+
+/* footer: credit only, centred. Hero frame: exact-aspect boxes (never crop); portrait photo on phones */
+.site-footer { justify-content: center; text-align: center; }
+.hero-photo { aspect-ratio: 16 / 9; }
+.hero-photo img { height: 100%; object-fit: cover; }
+@media (max-width: 700px) {
+  .archive-hero-inner { justify-content: flex-start; padding: 84px 0 34px; }
+  .hero-corner { position: static; max-width: 92vw; text-align: center; margin-bottom: 22px; }
+  .archive-lede { margin-inline: auto; }
+  .hero-photo { width: min(94vw, calc((100svh - 400px) * 3 / 4)); aspect-ratio: 3 / 4; }
+}
+
 /* ---------- RESPONSIVE ---------- */
 @media (max-width: 1100px) {
   .board { grid-template-columns: repeat(4, 1fr); }
