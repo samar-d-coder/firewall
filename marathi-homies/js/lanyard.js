@@ -74,7 +74,7 @@
   var geo = null;
   function geometry(W) {
     var u = W / MAX_W;
-    var H = W * (96 / 62);
+    var H = Math.round(W * 1.82); /* tall vertical badge */
     var railR = Math.max(3, 4.2 * u);
     var railY = 14 + railR;
     var ring = 9 * u;

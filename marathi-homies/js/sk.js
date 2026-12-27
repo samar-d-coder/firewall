@@ -57,9 +57,10 @@
     btn.type = "button";
     btn.className = "trk-kart";
     btn.dataset.id = m.id;
-    btn.style.left = (pt.x / 1000 * 100) + "%";
-    btn.style.top = (pt.y / 620 * 100) + "%";
-    btn.style.transform = "translate(-50%,-50%) rotate(" + eff.toFixed(1) + "deg) scaleX(" + mir + ")";
+    btn.style.setProperty("--tx", (pt.x / 1000 * 100) + "%");
+    btn.style.setProperty("--ty", (pt.y / 620 * 100) + "%");
+    btn.style.setProperty("--rot", eff.toFixed(1) + "deg");
+    btn.style.setProperty("--mir", String(mir));
     btn.style.setProperty("--tc", m.kartColor);
     btn.setAttribute("aria-label", "Select driver " + m.name + " on the track");
 
@@ -78,12 +79,12 @@
     var tag = document.createElement("span");
     tag.className = "trk-tag";
     tag.textContent = m.name.toUpperCase();
-    tag.style.transform = "translateX(-50%) rotate(" + (-eff).toFixed(1) + "deg) scaleX(" + mir + ")";
+    tag.style.transform = "translateX(-50%) rotate(" + (-eff).toFixed(1) + "deg) scaleX(" + mir + ") translateZ(18px)";
     btn.appendChild(ring);
     btn.appendChild(imgWrap);
     btn.appendChild(tag);
     btn.addEventListener("click", function () { selectMember(m.id); });
-    mapEl.appendChild(btn);
+    (document.getElementById("trkTilt") || mapEl).appendChild(btn);
     kartBtns[m.id] = btn;
 
     var chip = document.createElement("button");
