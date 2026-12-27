@@ -92,6 +92,7 @@
         duration: 0.55, stagger: 0.03, ease: "back.in(1.3)",
         y: -34, scale: 0.55, opacity: 0
       }, 0.1)
+      .to(".home-hero-art", { duration: 0.45, ease: "power2.in", opacity: 0, scale: 0.92 }, 0.1)
       /* 2 — the kart launches clean across the screen */
       .fromTo(playKart, { opacity: 0, x: "-62vw" },
         { opacity: 1, x: "118vw", duration: 0.95, ease: "power2.in" }, 0.3)
@@ -117,6 +118,7 @@
       gsap.set(media, { clearProps: "transform,filter" });
       gsap.set(".landing-shade", { clearProps: "opacity" });
       gsap.set(".title-line .ch", { clearProps: "all" });
+      gsap.set(".home-hero-art", { clearProps: "all" });
       gsap.set(".landing-coords, .landing-ticker, .enter-btn", { clearProps: "all" });
       gsap.set([playKart, playBurst], { clearProps: "all" });
       gsap.set(landing, { clearProps: "transform" });
