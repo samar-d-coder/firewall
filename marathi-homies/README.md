@@ -19,7 +19,7 @@ e.g. `/assets/...`, `/js/...`), so serve from inside this folder.
 | View | Hash | What |
 | --- | --- | --- |
 | Home — Earth Smash | `/` | Smash Karts menu screen: animated GIF of two cartoon Earths smashing into each other over the blue checker-tile sky, logo-style title and a giant yellow **PLAY** button — pressing it launches a kart across the screen into a starburst and a chequered-flag wipe into the archive. |
-| Birthday Archive | `/#archive` | “WE / THE HOMIES” full-screen hero photo fitted to the viewport (title overlaid), a scroll-progress kart racing along the bottom road as you scroll, the lanyard rail (all 24 members as flipping ID badges), then the Seasonal Birthday Calendar — each month now backed by its own seasonal kart-track artwork plus per-season particles. |
+| Birthday Archive | `/#archive` | “WE / THE HOMIES” framed gang photo fitted to the screen uncropped (WE title tucked in the corner), a scroll-progress kart racing along the bottom road as you scroll, the lanyard rail (all 24 members as flipping ID badges), then the Seasonal Birthday Calendar — each month now backed by its own seasonal kart-track artwork plus per-season particles. |
 
 Navigation is the blue top bar (HOME / BIRTHDAY ARCHIVE) with smooth scrolling between chapters (rail → calendar), a scroll progress bar, and cards that pop in as you scroll (ScrollTrigger). The whole site (home included) is themed on smashkarts.io's own menu UI: Baloo 2 type, the bright-blue checker-tile background (#1b70f0), light-blue bordered panels, glossy yellow PLAY buttons and blue pill buttons, white outlined headings. All art is original placeholder art generated for this project (no game assets/logos); regenerate the home GIF with `python3 tools/make_earth_gif.py` (needs Pillow) or drop in your own `earth-smash.gif`.
 
@@ -29,7 +29,7 @@ Navigation is the blue top bar (HOME / BIRTHDAY ARCHIVE) with smooth scrolling b
 No component hardcodes a name, date, photo or description.
 
 - `day: null` = date not provided. Never invent a date — the UI shows `DATE NOT ON RECORD`.
-- Combined entries (`Yuvraj & Uma`, `Akshay & Gandhi`, `Sahas & Rick`) are single records, by design.
+- Combined entries (`Yuvraj & Uma`, `Sahas & Rick`) are single records, by design. (Akshay now stands alone, birthday 2 October.)
 - Default calendar month = the month of the next upcoming birthday.
 
 ## Replacing photos — no code edits
