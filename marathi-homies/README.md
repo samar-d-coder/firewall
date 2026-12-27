@@ -19,7 +19,7 @@ e.g. `/assets/...`, `/js/...`), so serve from inside this folder.
 | View | Hash | What |
 | --- | --- | --- |
 | Home — Earth Smash | `/` | Smash Karts menu screen: animated GIF of two cartoon Earths smashing into each other over the blue checker-tile sky, logo-style title and a giant yellow **PLAY** button — pressing it launches a kart across the screen into a starburst and a chequered-flag wipe into the archive. |
-| Birthday Archive | `/#archive` | “WE / THE HOMIES” hero with the gang photo blended in over a blurred copy of itself, a scroll-progress kart racing along the bottom road as you scroll, the lanyard rail (all 24 members as flipping ID badges), then the Seasonal Birthday Calendar — each month now backed by its own seasonal kart-track artwork plus per-season particles. |
+| Birthday Archive | `/#archive` | “WE / THE HOMIES” full-screen hero photo fitted to the viewport (title overlaid), a scroll-progress kart racing along the bottom road as you scroll, the lanyard rail (all 24 members as flipping ID badges), then the Seasonal Birthday Calendar — each month now backed by its own seasonal kart-track artwork plus per-season particles. |
 
 Navigation is the blue top bar (HOME / BIRTHDAY ARCHIVE) with smooth scrolling between chapters (rail → calendar), a scroll progress bar, and cards that pop in as you scroll (ScrollTrigger). The whole site (home included) is themed on smashkarts.io's own menu UI: Baloo 2 type, the bright-blue checker-tile background (#1b70f0), light-blue bordered panels, glossy yellow PLAY buttons and blue pill buttons, white outlined headings. All art is original placeholder art generated for this project (no game assets/logos); regenerate the home GIF with `python3 tools/make_earth_gif.py` (needs Pillow) or drop in your own `earth-smash.gif`.
 
@@ -84,7 +84,7 @@ marathi-homies/
 ## Design notes
 
 - Home: Smash Karts menu screen — looping two-Earths-smashing GIF over checker-tile blue, skewed Baloo logo type (white + orange lines), PLAY button, pill corners and ticker band; PLAY pops the logo away, launches a kart across the screen into a starburst, and chequered-flag-wipes into the archive.
-- Scroll kart: a little kart (assets/karts/scroll-kart.png) fixed to a dashed road along the bottom of the archive page, driving left→right in proportion to overall scroll progress.
+- Scroll kart: a little kart (assets/karts/scroll-kart.png) fixed to a dashed road along the bottom of the archive page, driving left→right in proportion to overall scroll progress, flying a little "nunu" flag and puffing comic-book smoke (PUFF! / BOOM! / KABOOSH!) behind it.
 - Board: Codenames flip cards, month accent colour per card, chalk-ghost month numeral, CLASSIFIED stamp.
 - Calendar: each month recolours the whole panel (accent/deep/glow) and changes the weather particles;
   empty months show an `EMPTY ARCHIVE` stamp instead of invented dates.
