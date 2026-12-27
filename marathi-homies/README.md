@@ -34,7 +34,7 @@ No component hardcodes a name, date, photo or description.
 
 ## Replacing photos — no code edits
 
-Real photos are now placed for 17 members (Sahas and Rick each have their own card and photo). Two uploads
+Real photos are now placed for 18 members (Sahas and Rick each have their own card and photo). Two uploads
 (`paras.png`, `sai.png` on `main`) matched no member and are held back unplaced —
 say who they are and they'll drop straight into their slots.
 
