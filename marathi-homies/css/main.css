@@ -164,6 +164,8 @@ a { color: inherit; text-decoration: none; }
 .landing-video { opacity: 0; transition: opacity 1.2s ease; }
 .landing-video.playing { opacity: 1; }
 .landing-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.particle-title { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 .landing-shade {
   position: absolute; inset: 0;
   background:
@@ -1003,10 +1005,9 @@ body:has(#viewArchive:not([hidden])) .grain { opacity: .045; }
 
 /* ============================================================
    HOME — Smash Karts menu screen (the landing, rethemed).
-   Cartoon two-Earths-smashing GIF background, blue checker menu
-   chrome, logo-style Baloo title, giant yellow PLAY button.
-   The GIF (earth-smash.gif) loops forever; a static poster swaps
-   in under prefers-reduced-motion (see landing.js).
+   MARATHI HOMIES name as drifting canvas particles over the blue
+   checker menu (see particle-title.js), giant yellow PLAY button.
+   Reduced motion holds the particles still, drawn once.
    ============================================================ */
 body:has(#viewHome:not([hidden])) .grain { opacity: .03; }
 .landing { background: var(--sk-blue); }
@@ -1029,7 +1030,7 @@ body:has(#viewHome:not([hidden])) .grain { opacity: .03; }
 .blink-dot { background: #ffd23e; box-shadow: 0 0 0 2px rgba(255,255,255,.35); }
 .landing-coords { display: none; }
 
-.landing-center { justify-content: flex-end; padding: 76px 20px 62px; }
+.landing-center { justify-content: flex-end; padding: 76px 20px 15vh; }
 .landing-kicker {
   font-family: var(--baloo); font-weight: 800; font-size: clamp(11px, 1.5vw, 14px); letter-spacing: .14em;
   color: #6e3c00; background: linear-gradient(180deg, #ffd94d, #ffa200);
