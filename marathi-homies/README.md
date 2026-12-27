@@ -29,7 +29,7 @@ Navigation is the blue top bar (HOME / BIRTHDAY ARCHIVE) with smooth scrolling b
 No component hardcodes a name, date, photo or description.
 
 - `day: null` = date not provided. Never invent a date — the UI shows `DATE NOT ON RECORD`.
-- Combined entries (`Yuvraj & Uma`, `Akshay & Gandhi`, `Sahas & Rick`) are single records, by design.
+- Combined entries (`Yuvraj & Uma`, `Sahas & Rick`) are single records, by design. (Akshay now stands alone, birthday 2 October.)
 - Default calendar month = the month of the next upcoming birthday.
 
 ## Replacing photos — no code edits
