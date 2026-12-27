@@ -74,7 +74,7 @@
   var geo = null;
   function geometry(W) {
     var u = W / MAX_W;
-    var H = W * (96 / 62);
+    var H = Math.round(W * 1.82); /* tall vertical badge */
     var railR = Math.max(3, 4.2 * u);
     var railY = 14 + railR;
     var ring = 9 * u;
@@ -278,17 +278,6 @@
       e.stopPropagation();
       if (window.MHArchive) window.MHArchive.openMember(m.id);
     });
-    var skBtn = document.createElement("button");
-    skBtn.type = "button";
-    skBtn.className = "lb-link-btn";
-    skBtn.textContent = "SK FILE →";
-    skBtn.addEventListener("pointerdown", function (e) { e.stopPropagation(); stopAutoplay(); });
-    skBtn.addEventListener("click", function (e) {
-      e.stopPropagation();
-      if (window.MHRouter) window.MHRouter.show("sk", { openSkId: m.id });
-    });
-    linksInner.appendChild(openBtn);
-    linksInner.appendChild(skBtn);
 
     badge.addEventListener("focus", function () {
       focusIdx = i;

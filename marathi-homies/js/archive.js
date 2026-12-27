@@ -177,11 +177,6 @@
     closeMember();
     if (id && window.MHLanyard) window.MHLanyard.focusMember(id, true);
   });
-  document.getElementById("memberModalSkBtn").addEventListener("click", function () {
-    var id = openMemberId;
-    closeMember();
-    if (id) window.MHRouter.show("sk", { openSkId: id });
-  });
 
   var navCountEl = document.getElementById("navCount");
   if (navCountEl) navCountEl.textContent = MEMBERS.length;

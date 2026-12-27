@@ -20,9 +20,8 @@ e.g. `/assets/...`, `/js/...`), so serve from inside this folder.
 | --- | --- | --- |
 | Landing — The Incursion | `/` | Full-screen doomsday hero. **ENTER THE ARCHIVE** triggers the zoom-through-the-mothership transition. |
 | Birthday Archive | `/#archive` | Lanyard rail: all 25 members hang as flipping ID badges on one rail (swipe/drag/pull/click, autoplay intro) — then the Seasonal Birthday Calendar (12 art-directed months, particles per season). |
-| SK Moments | `/#sk` | Original its own page with a race-track map: all 25 karts placed around the circuit — click a kart (or a name in the driver list) to load their info panel, FULL FILE opens the big driver card and memory gallery. |
 
-Navigation is the minimal top bar (HOME / BIRTHDAY ARCHIVE / SK MOMENTS) with smooth scrolling between chapters (board → calendar → SK), with scroll progress bar and cards that pop in as you scroll (ScrollTrigger).
+Navigation is the blue top bar (HOME / BIRTHDAY ARCHIVE) with smooth scrolling between chapters (rail → calendar), a scroll progress bar, and cards that pop in as you scroll (ScrollTrigger). Everything after the landing is themed on smashkarts.io's own menu UI: Baloo 2 type, the bright-blue checker-tile background (#1b70f0), light-blue bordered panels, glossy yellow PLAY-style buttons and blue pill buttons, white outlined headings. The landing keeps its cinematic incursion look (Anton/Space Mono) and will be redesigned later; all art is original placeholder art (no game assets/logos).
 
 ## THE rule: one data file
 
@@ -45,7 +44,7 @@ assets/members/<id>/gallery/*.jpg      ← memory photos; then list the filename
 ```
 
 Backgrounds (`assets/backgrounds/`): `incursion-bg.jpg` for the landing,
-`archive-bg.jpg` for the board hero, `kart-bg.jpg` for SK Moments.
+`archive-bg.jpg` for the board hero, `kart-bg.jpg` is kept in the folder but no longer used (the post-home UI is flat menu-blue like smashkarts.io).
 For a landing **video**: drop `assets/backgrounds/incursion-bg.mp4` next to the
 jpg — the `<video>` element in `index.html` takes over automatically when it can play.
 
@@ -73,13 +72,12 @@ marathi-homies/
     landing.js          · intro type, parallax, ENTER zoom transition
     archive.js          · seasonal calendar, member modal
     lanyard.js          · badge rail (spring physics, swipe/pull/flip, dots, autoplay)
-    sk.js               · kart roster, driver modal, gallery
     router.js           · landing ↔ scroll-page switching, chapter nav, scroll pops/parallax, hash routing
   assets/
     backgrounds/        · incursion / archive / kart backgrounds (+ optional incursion-bg.mp4)
     members/<id>/       · profile.jpg + gallery/
     karts/<id>.png
-    fonts/              · Anton, Oswald, Archivo, Space Mono, Bungee (woff2, self-hosted)
+    fonts/              · Anton, Oswald, Archivo, Space Mono, Bungee, Baloo 2 (woff2, self-hosted)
   tools/generate_placeholders.py
 ```
 
@@ -89,6 +87,4 @@ marathi-homies/
 - Board: Codenames flip cards, month accent colour per card, chalk-ghost month numeral, CLASSIFIED stamp.
 - Calendar: each month recolours the whole panel (accent/deep/glow) and changes the weather particles;
   empty months show an `EMPTY ARCHIVE` stamp instead of invented dates.
-- SK Moments: deliberately playful — Bungee type, hard shadows, checker strips, springy hovers.
-  All kart art is original placeholder art generated for this project (no game assets/logos).
 - `prefers-reduced-motion` disables the heavy animation paths.

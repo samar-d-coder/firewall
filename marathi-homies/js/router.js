@@ -1,5 +1,5 @@
-/* Router — landing → one scroll page (rail → calendar),
-   SK Moments lives on its own page, reached with a wipe transition. */
+/* Router — landing → one long scroll page (rail → calendar).
+   SK Moments page removed; the whole post-home experience is kart-themed. */
 (function () {
   "use strict";
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -9,7 +9,6 @@
 
   var landing = document.getElementById("viewHome");
   var page = document.getElementById("viewArchive");
-  var skPage = document.getElementById("viewSk");
   var nav = document.getElementById("topnav");
   var progress = document.getElementById("scrollProgress");
   var wipe = document.getElementById("wipe");
@@ -17,8 +16,7 @@
   var wipeRed = wipe.querySelector(".wipe-red");
   var wipeLabel = wipe.querySelector(".wipe-label");
   var current = "home";
-  var pageFxReady = false;
-  var skFxReady = false;
+  var fxReady = false;
   var animating = false;
 
   function setHash(h) {
@@ -38,27 +36,13 @@
 
   function swapToPage() {
     landing.hidden = true;
-    skPage.hidden = true;
     page.hidden = false;
     nav.classList.add("show");
     current = "page";
-    initPageFx();
-  }
-  function swapToSk() {
-    landing.hidden = true;
-    page.hidden = true;
-    skPage.hidden = false;
-    nav.classList.add("show");
-    current = "sk";
-    initSkFx();
-    if (hasGsap && !reduced) {
-      gsap.fromTo(".sk-hero-inner > *",
-        { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.08, ease: "power3.out", clearProps: "transform,opacity" });
-    }
+    initScrollFx();
   }
   function swapToHome() {
     page.hidden = true;
-    skPage.hidden = true;
     landing.hidden = false;
     nav.classList.remove("show");
     current = "home";
@@ -66,8 +50,8 @@
     if (window.MHLanding) window.MHLanding.reset();
   }
 
-  function wipeTo(midFn, label, after) {
-    if (!hasGsap || reduced) { midFn(); if (after) after(); return; }
+  function wipeTo(midFn, label) {
+    if (!hasGsap || reduced) { midFn(); return; }
     animating = true;
     wipeLabel.textContent = label || "";
     var tl = gsap.timeline({ onComplete: function () { animating = false; } });
@@ -80,17 +64,16 @@
       .to(wipeLabel, { opacity: 0, duration: 0.2 }, 0.62)
       .set(wipeBlack, { transformOrigin: "bottom" })
       .set(wipeRed, { transformOrigin: "top" })
-      .to([wipeBlack, wipeRed], { scaleY: 0, duration: 0.42, ease: "power3.inOut", stagger: 0.06 }, 0.68)
-      .add(function () { if (after) after(); }, 0.75);
+      .to([wipeBlack, wipeRed], { scaleY: 0, duration: 0.42, ease: "power3.inOut", stagger: 0.06 }, 0.68);
   }
 
-  /* ---------- scroll fx: the long page ---------- */
-  function initPageFx() {
-    if (pageFxReady) {
+  /* ---------- scroll fx for the long page ---------- */
+  function initScrollFx() {
+    if (fxReady) {
       if (hasST) setTimeout(function () { window.ScrollTrigger.refresh(); }, 60);
       return;
     }
-    pageFxReady = true;
+    fxReady = true;
     if (!hasGsap || reduced) return;
 
     gsap.fromTo(".archive-hero-inner > *",
@@ -120,38 +103,7 @@
     window.addEventListener("load", function () { ST.refresh(); });
   }
 
-  /* ---------- scroll fx: SK page (lazy — its triggers need it visible) ---------- */
-  function initSkFx() {
-    if (skFxReady) {
-      if (hasST) setTimeout(function () { window.ScrollTrigger.refresh(); }, 60);
-      return;
-    }
-    skFxReady = true;
-    if (!hasGsap || reduced || !hasST) return;
-    var ST = window.ScrollTrigger;
-
-    gsap.utils.toArray("#viewSk [data-pop]").forEach(function (el) {
-      gsap.fromTo(el,
-        { opacity: 0, y: 60, rotate: -1, scale: 0.97 },
-        {
-          opacity: 1, y: 0, rotate: 0, scale: 1, duration: 0.85, ease: "back.out(1.4)",
-          clearProps: "transform,opacity",
-          scrollTrigger: { trigger: el, start: "top 90%", once: true }
-        });
-    });
-
-    var heroImg = document.querySelector(".sk-hero > img");
-    if (heroImg) {
-      gsap.set(heroImg, { scale: 1.18 });
-      gsap.fromTo(heroImg, { yPercent: -7 }, {
-        yPercent: 7, ease: "none",
-        scrollTrigger: { trigger: ".sk-hero", start: "top bottom", end: "bottom top", scrub: true }
-      });
-    }
-    setTimeout(function () { ST.refresh(); }, 80);
-  }
-
-  /* ---------- progress + spy ---------- */
+  /* ---------- progress ---------- */
   function onScroll() {
     if (!progress) return;
     var max = document.documentElement.scrollHeight - window.innerHeight;
@@ -159,16 +111,6 @@
     progress.style.transform = "scaleX(" + ratio + ")";
   }
   window.addEventListener("scroll", onScroll, { passive: true });
-
-  if ("IntersectionObserver" in window) {
-    var spy = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting && current === "page") setActiveNav("archive");
-      });
-    }, { rootMargin: "-40% 0px -55% 0px" });
-    var spyEl = document.getElementById("lanyardSection");
-    if (spyEl) spy.observe(spyEl);
-  }
 
   /* ---------- public show() ---------- */
   function show(view, opts) {
@@ -181,37 +123,15 @@
       wipeTo(swapToHome, "THE INCURSION");
       return;
     }
+    if (view === "sk") return; /* SK page removed */
 
-    if (view === "sk") {
-      setHash("#sk");
-      setActiveNav("sk");
-      function openAfter() {
-        if (opts.openSkId && window.MHSk) {
-          setTimeout(function () { window.MHSk.openMember(opts.openSkId, false); }, reduced ? 80 : 350);
-        }
-      }
-      if (current === "sk") { window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" }); openAfter(); return; }
-      if (current === "home" || !hasGsap || reduced) {
-        if (current === "home") swapToPage();
-        swapToSk();
-        openAfter();
-        return;
-      }
-      wipeTo(swapToSk, "SK MOMENTS", openAfter);
-      return;
-    }
-
-    /* archive (the scroll page) */
+    /* archive — the one scroll page */
     setHash("#archive");
     setActiveNav("archive");
     if (current === "home") {
       swapToPage();
       window.scrollTo(0, 0);
       if (opts.openMemberId && window.MHArchive) window.MHArchive.openMember(opts.openMemberId);
-      return;
-    }
-    if (current === "sk") {
-      wipeTo(function () { swapToPage(); scrollToSection("lanyardSection"); }, "BIRTHDAY ARCHIVE");
       return;
     }
     if (!opts.fromEnter) scrollToSection("lanyardSection");
@@ -228,12 +148,13 @@
   document.addEventListener("keydown", function (e) {
     if (e.key !== "Escape") return;
     if (window.MHArchive && window.MHArchive.isMemberModalOpen()) window.MHArchive.closeMember();
-    else if (window.MHSk && window.MHSk.isOpen()) window.MHSk.closeMember();
   });
 
   var initial = (window.location.hash || "").replace("#", "");
-  if (initial === "sk") { swapToSk(); setActiveNav("sk"); }
-  else if (initial === "archive") { swapToPage(); setTimeout(function () { show("archive"); }, 80); }
+  if (initial === "archive" || initial === "sk") {
+    swapToPage();
+    setTimeout(function () { show("archive"); }, 80);
+  }
 
   window.MHRouter = { show: show, current: function () { return current; } };
 })();
