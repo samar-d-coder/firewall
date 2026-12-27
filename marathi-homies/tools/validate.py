@@ -14,7 +14,7 @@ DATA = os.path.join(ROOT, "js", "members-data.js")
 EXPECTED = {
     "Drushti": ("february", 19), "Tanimau": ("february", 25), "Akash": ("february", 29),
     "Vedant Bhosle": ("march", 3), "Yash G": ("march", 22), "Sujal": ("march", 31),
-    "Dr Vineet": ("april", 2), "Samarjeet": ("april", 14), "Babasaheb": ("april", None),
+    "Dr Vineet": ("april", 2), "Silly": ("april", 14),
     "Jimmy": ("may", 23), "Shiv": ("may", 15),
     "Nishant": ("june", 23), "Yuvraj & Uma": ("june", 2), "Bharti": ("june", 24),
     "KK": ("june", 14), "Prachi": ("june", 19),

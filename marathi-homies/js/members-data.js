@@ -35,8 +35,7 @@ window.MH_MEMBERS = [
   { id: "sujal",         name: "Sujal",           month: "march",     day: 31,   kartColor: "#8a5fb0", profileImage: "/assets/members/sujal/profile.jpg",         kartImage: "/assets/karts/sujal.png",         gallery: [], description: "" },
 
   { id: "dr-vineet",     name: "Dr Vineet",       month: "april",     day: 2,    kartColor: "#3d9970", profileImage: "/assets/members/dr-vineet/profile.jpg",     kartImage: "/assets/karts/dr-vineet.png",     gallery: [], description: "" },
-  { id: "samarjeet",     name: "Samarjeet",       month: "april",     day: 14,   kartColor: "#d94f70", profileImage: "/assets/members/samarjeet/profile.jpg",     kartImage: "/assets/karts/samarjeet.png",     gallery: [], description: "" },
-  { id: "babasaheb",     name: "Babasaheb",       month: "april",     day: null, kartColor: "#5b7fa6", profileImage: "/assets/members/babasaheb/profile.jpg",     kartImage: "/assets/karts/babasaheb.png",     gallery: [], description: "" },
+  { id: "samarjeet",     name: "Silly",       month: "april",     day: 14,   kartColor: "#d94f70", profileImage: "/assets/members/samarjeet/profile.jpg",     kartImage: "/assets/karts/samarjeet.png",     gallery: [], description: "" },
 
   { id: "jimmy",         name: "Jimmy",           month: "may",       day: 23,   kartColor: "#e05a26", profileImage: "/assets/members/jimmy/profile.jpg",         kartImage: "/assets/karts/jimmy.png",         gallery: [], description: "" },
   { id: "shiv",          name: "Shiv",            month: "may",       day: 15,   kartColor: "#c9a227", profileImage: "/assets/members/shiv/profile.jpg",          kartImage: "/assets/karts/shiv.png",          gallery: [], description: "" },
