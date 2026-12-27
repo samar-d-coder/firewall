@@ -96,7 +96,7 @@ SPR = EARTH_A.size[0]
 
 # ---------------- background stars ----------------
 STARS = []
-for _ in range(46):
+for _ in range(90):
     STARS.append((random.random() * W, random.random() * H * 0.85, random.uniform(4, 10), random.uniform(0, 6.28), random.choice([(255, 255, 255), (255, 230, 150), (180, 225, 255)])))
 
 # spark particles (deterministic)
@@ -115,17 +115,36 @@ def star_points(cx, cy, r_out, r_in, rot, spikes=4):
     return pts
 
 def draw_bg(frame_idx, t):
-    img = Image.new("RGBA", (SW, SH), (27, 112, 240, 255))
+    # deep-space backdrop: vertical gradient (ink navy -> indigo -> near-black)
+    img = Image.new("RGBA", (SW, SH), (6, 8, 18, 255))
     d = ImageDraw.Draw(img)
-    sq = 90 * SS
-    for y in range(SH // sq + 1):
-        for x in range(SW // sq + 1):
-            if (x + y) % 2 == 0:
-                d.rectangle([x * sq, y * sq, (x + 1) * sq, (y + 1) * sq], fill=(38, 128, 232, 255))
-    # soft light top-centre
+    top_c, mid_c, bot_c = (13, 17, 46), (16, 24, 74), (4, 6, 16)
+    for yy in range(SH):
+        f = yy / max(1, SH - 1)
+        if f < 0.55:
+            k = f / 0.55
+            col = tuple(int(top_c[i] + (mid_c[i] - top_c[i]) * k) for i in range(3))
+        else:
+            k = (f - 0.55) / 0.45
+            col = tuple(int(mid_c[i] + (bot_c[i] - mid_c[i]) * k) for i in range(3))
+        d.line([(0, yy), (SW, yy)], fill=col + (255,))
+    # faint nebula clouds (purple / blue / teal), blurred soft
+    neb = Image.new("RGBA", (SW, SH), (0, 0, 0, 0))
+    nd = ImageDraw.Draw(neb)
+    nd.ellipse([SW * 0.55, -SH * 0.25, SW * 1.05, SH * 0.35], fill=(96, 70, 210, 52))
+    nd.ellipse([-SW * 0.15, SH * 0.25, SW * 0.3, SH * 0.8], fill=(30, 120, 200, 44))
+    nd.ellipse([SW * 0.3, SH * 0.45, SW * 0.75, SH * 0.95], fill=(20, 160, 180, 30))
+    neb = neb.filter(ImageFilter.GaussianBlur(110))
+    img.alpha_composite(neb)
+    # tiny round stars everywhere
+    d = ImageDraw.Draw(img)
+    for (sx, sy, sr, ph, col) in STARS:
+        rr = max(1.2, sr * 0.16 * SS)
+        d.ellipse([sx * SS - rr, sy * SS - rr, sx * SS + rr, sy * SS + rr], fill=col + (190,))
+    # soft starlight glow top-centre (moonlight)
     glow = Image.new("RGBA", (SW, SH), (0, 0, 0, 0))
     gd = ImageDraw.Draw(glow)
-    gd.ellipse([SW * 0.22, -SH * 0.35, SW * 0.78, SH * 0.55], fill=(255, 255, 255, 42))
+    gd.ellipse([SW * 0.22, -SH * 0.35, SW * 0.78, SH * 0.55], fill=(190, 210, 255, 30))
     glow = glow.filter(ImageFilter.GaussianBlur(90))
     img.alpha_composite(glow)
     # twinkling stars
