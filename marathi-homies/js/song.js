@@ -28,7 +28,9 @@
   function syncToggle() {
     if (!toggle) return;
     var on = !userPaused && !audio.paused;
-    toggle.textContent = on ? "♪ MUSIC ON" : "♪ MUSIC OFF";
+    var lbl = toggle.querySelector(".music-toggle-label");
+    if (lbl) lbl.textContent = on ? "♪ MUSIC ON" : "♪ MUSIC OFF";
+    else toggle.textContent = on ? "♪ MUSIC ON" : "♪ MUSIC OFF";
     toggle.setAttribute("aria-pressed", on ? "true" : "false");
     toggle.classList.toggle("is-off", !on);
   }
