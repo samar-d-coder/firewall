@@ -20,9 +20,8 @@ e.g. `/assets/...`, `/js/...`), so serve from inside this folder.
 | --- | --- | --- |
 | Landing — The Incursion | `/` | Full-screen doomsday hero. **ENTER THE ARCHIVE** triggers the zoom-through-the-mothership transition. |
 | Birthday Archive | `/#archive` | Lanyard rail: all 25 members hang as flipping ID badges on one rail (swipe/drag/pull/click, autoplay intro) — then the Seasonal Birthday Calendar (12 art-directed months, particles per season). |
-| SK Moments | `/#sk` | Original its own page with a race-track map: all 25 karts placed around the circuit — click a kart (or a name in the driver list) to load their info panel, FULL FILE opens the big driver card and memory gallery. |
 
-Navigation is the minimal top bar (HOME / BIRTHDAY ARCHIVE / SK MOMENTS) with smooth scrolling between chapters (board → calendar → SK), with scroll progress bar and cards that pop in as you scroll (ScrollTrigger).
+Navigation is the minimal top bar (HOME / BIRTHDAY ARCHIVE / SK MOMENTS) with smooth scrolling between chapters (rail → calendar), with scroll progress bar and cards that pop in as you scroll (ScrollTrigger). The post-home UI is themed like a kart racing game (chunky Bungee type, checker trim, hard shadows); the landing keeps its cinematic incursion look and will be redesigned later.
 
 ## THE rule: one data file
 
@@ -73,7 +72,6 @@ marathi-homies/
     landing.js          · intro type, parallax, ENTER zoom transition
     archive.js          · seasonal calendar, member modal
     lanyard.js          · badge rail (spring physics, swipe/pull/flip, dots, autoplay)
-    sk.js               · kart roster, driver modal, gallery
     router.js           · landing ↔ scroll-page switching, chapter nav, scroll pops/parallax, hash routing
   assets/
     backgrounds/        · incursion / archive / kart backgrounds (+ optional incursion-bg.mp4)

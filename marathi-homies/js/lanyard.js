@@ -278,17 +278,6 @@
       e.stopPropagation();
       if (window.MHArchive) window.MHArchive.openMember(m.id);
     });
-    var skBtn = document.createElement("button");
-    skBtn.type = "button";
-    skBtn.className = "lb-link-btn";
-    skBtn.textContent = "SK FILE →";
-    skBtn.addEventListener("pointerdown", function (e) { e.stopPropagation(); stopAutoplay(); });
-    skBtn.addEventListener("click", function (e) {
-      e.stopPropagation();
-      if (window.MHRouter) window.MHRouter.show("sk", { openSkId: m.id });
-    });
-    linksInner.appendChild(openBtn);
-    linksInner.appendChild(skBtn);
 
     badge.addEventListener("focus", function () {
       focusIdx = i;
