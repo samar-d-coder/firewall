@@ -1398,7 +1398,7 @@ body:has(#viewHome:not([hidden])) .grain { opacity: .03; }
   .archive-hero-inner { justify-content: flex-start; padding: 84px 0 34px; }
   .hero-corner { position: static; max-width: 92vw; text-align: center; margin-bottom: 22px; }
   .archive-lede { margin-inline: auto; }
-  .hero-photo { width: min(94vw, calc((100svh - 400px) * 3 / 4)); aspect-ratio: 3 / 4; }
+  .hero-photo { width: min(94vw, calc((100svh - 400px) * 896 / 1095)); aspect-ratio: 896 / 1095; }
 }
 
 
@@ -1440,7 +1440,7 @@ body:has(#viewHome:not([hidden])) .grain { opacity: .03; }
   background: linear-gradient(115deg, rgba(255,255,255,.16) 0 16%, transparent 32%);
 }
 @media (max-width: 700px) {
-  .hero-photo { width: min(94vw, calc((100svh - 430px) * 3 / 4)); }
+  .hero-photo { width: min(94vw, calc((100svh - 430px) * 896 / 1095)); }
 }
 
 /* ---------- WELCOME MUSIC POPUP + TOGGLE ---------- */
